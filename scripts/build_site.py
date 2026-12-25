@@ -25,7 +25,6 @@ HEAD = """<!doctype html>
 <header class="barre"><div class="large"><a class="marque" href="index.html">NetPortier</a><nav aria-label="{pages}">
 {nav}</nav><nav class="langues" aria-label="{language}">
 {langs}</nav></div></header>
-<div class="essai"><div class="large"><p>{trial}</p></div></div>
 <main>
 """
 FOOT = """</main><footer><div class="large"><p>{free}</p><p><a href="{repo}">{source}</a>, <a href="{repo}/issues">{report}</a>,

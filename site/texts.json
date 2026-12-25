@@ -4,7 +4,6 @@
   "common": {
    "pages": "Pages",
    "language": "Langue",
-   "trial": "<strong>Version d'essai.</strong> NetPortier a été essayé avec une box simulée, pas encore sur une vraie carte. À installer si tu aimes essuyer les plâtres.",
    "free": "NetPortier est un logiciel libre et gratuit, sans compte, sans abonnement, sans publicité. Ce site ne contient aucun traceur.",
    "source": "Code source",
    "report": "signaler un problème",
@@ -34,7 +33,6 @@
   "common": {
    "pages": "Pages",
    "language": "Language",
-   "trial": "<strong>Trial version.</strong> NetPortier has been tested with a simulated router, not yet on a real board. Install it if you enjoy being an early tester. The board's own pages are only in French for now: this site quotes their buttons and translates them.",
    "free": "NetPortier is free, open source software, with no account, no subscription and no ads. This site contains no trackers.",
    "source": "Source code",
    "report": "report a problem",
@@ -64,7 +62,6 @@
   "common": {
    "pages": "Pagina's",
    "language": "Taal",
-   "trial": "<strong>Proefversie.</strong> NetPortier is getest met een gesimuleerde router, nog niet op een echt bord. Installeer het als je graag als eerste iets uitprobeert. De pagina's van het bord zelf zijn voorlopig alleen in het Frans: deze site noemt de knoppen en vertaalt ze.",
    "free": "NetPortier is vrije en gratis software, zonder account, abonnement of reclame. Deze site bevat geen trackers.",
    "source": "Broncode",
    "report": "een probleem melden",
@@ -94,7 +91,6 @@
   "common": {
    "pages": "Seiten",
    "language": "Sprache",
-   "trial": "<strong>Testversion.</strong> NetPortier wurde mit einem simulierten Router getestet, noch nicht auf einem echten Board. Installiere es, wenn du gern zu den Ersten gehörst. Die Seiten des Boards selbst gibt es vorerst nur auf Französisch: Diese Website nennt die Knöpfe und übersetzt sie.",
    "free": "NetPortier ist freie und kostenlose Software, ohne Konto, ohne Abo, ohne Werbung. Diese Website enthält keine Tracker.",
    "source": "Quellcode",
    "report": "ein Problem melden",
