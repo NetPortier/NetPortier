@@ -1,0 +1,122 @@
+{
+ "fr": {
+  "name": "Français",
+  "common": {
+   "pages": "Pages",
+   "language": "Langue",
+   "trial": "<strong>Version d'essai.</strong> Vesper a été essayé avec une box simulée, pas encore sur une vraie carte. À installer si tu aimes essuyer les plâtres.",
+   "free": "Vesper est un logiciel libre et gratuit, sans compte, sans abonnement, sans publicité. Ce site ne contient aucun traceur.",
+   "source": "Code source",
+   "report": "signaler un problème",
+   "licence": "licence GPL-3.0",
+   "mark": "FRITZ!Box est une marque de son fabricant, qui n'a aucun lien avec ce projet."
+  },
+  "pages": {
+   "index.html": {
+    "label": "Accueil",
+    "title": "Vesper : internet coupé par défaut pour les enfants",
+    "desc": "Un petit boîtier qui coupe internet sur les appareils des enfants et le rouvre avec un ticket, pour une durée choisie."
+   },
+   "install.html": {
+    "label": "Installer",
+    "title": "Installer Vesper, pas à pas",
+    "desc": "Installer Vesper sans rien connaître à l'informatique."
+   },
+   "help.html": {
+    "label": "Aide",
+    "title": "Aide de Vesper",
+    "desc": "Au quotidien, en cas de problème, et ce qu'il faut savoir."
+   }
+  }
+ },
+ "en": {
+  "name": "English",
+  "common": {
+   "pages": "Pages",
+   "language": "Language",
+   "trial": "<strong>Trial version.</strong> Vesper has been tested with a simulated router, not yet on a real board. Install it if you enjoy being an early tester. The board's own pages are only in French for now: this site quotes their buttons and translates them.",
+   "free": "Vesper is free, open source software, with no account, no subscription and no ads. This site contains no trackers.",
+   "source": "Source code",
+   "report": "report a problem",
+   "licence": "GPL-3.0 licence",
+   "mark": "FRITZ!Box is a trademark of its manufacturer, which has no connection with this project."
+  },
+  "pages": {
+   "index.html": {
+    "label": "Home",
+    "title": "Vesper: internet off by default for children",
+    "desc": "A small box that cuts the internet on the children's devices and opens it again with a ticket, for as long as you choose."
+   },
+   "install.html": {
+    "label": "Install",
+    "title": "Install Vesper, step by step",
+    "desc": "Install Vesper without knowing anything about computers."
+   },
+   "help.html": {
+    "label": "Help",
+    "title": "Vesper help",
+    "desc": "Day to day, when there is a problem, and what is good to know."
+   }
+  }
+ },
+ "nl": {
+  "name": "Nederlands",
+  "common": {
+   "pages": "Pagina's",
+   "language": "Taal",
+   "trial": "<strong>Proefversie.</strong> Vesper is getest met een gesimuleerde router, nog niet op een echt bord. Installeer het als je graag als eerste iets uitprobeert. De pagina's van het bord zelf zijn voorlopig alleen in het Frans: deze site noemt de knoppen en vertaalt ze.",
+   "free": "Vesper is vrije en gratis software, zonder account, abonnement of reclame. Deze site bevat geen trackers.",
+   "source": "Broncode",
+   "report": "een probleem melden",
+   "licence": "GPL-3.0-licentie",
+   "mark": "FRITZ!Box is een merk van de fabrikant, die niets met dit project te maken heeft."
+  },
+  "pages": {
+   "index.html": {
+    "label": "Start",
+    "title": "Vesper: internet standaard uit voor kinderen",
+    "desc": "Een klein kastje dat internet afsluit op de apparaten van de kinderen en het met een ticket weer opent, zo lang als je wilt."
+   },
+   "install.html": {
+    "label": "Installeren",
+    "title": "Vesper installeren, stap voor stap",
+    "desc": "Vesper installeren zonder iets van computers te weten."
+   },
+   "help.html": {
+    "label": "Hulp",
+    "title": "Hulp bij Vesper",
+    "desc": "Voor elke dag, bij problemen, en wat goed is om te weten."
+   }
+  }
+ },
+ "de": {
+  "name": "Deutsch",
+  "common": {
+   "pages": "Seiten",
+   "language": "Sprache",
+   "trial": "<strong>Testversion.</strong> Vesper wurde mit einem simulierten Router getestet, noch nicht auf einem echten Board. Installiere es, wenn du gern zu den Ersten gehörst. Die Seiten des Boards selbst gibt es vorerst nur auf Französisch: Diese Website nennt die Knöpfe und übersetzt sie.",
+   "free": "Vesper ist freie und kostenlose Software, ohne Konto, ohne Abo, ohne Werbung. Diese Website enthält keine Tracker.",
+   "source": "Quellcode",
+   "report": "ein Problem melden",
+   "licence": "Lizenz GPL-3.0",
+   "mark": "FRITZ!Box ist eine Marke des Herstellers, der mit diesem Projekt nichts zu tun hat."
+  },
+  "pages": {
+   "index.html": {
+    "label": "Start",
+    "title": "Vesper: Internet für Kinder standardmäßig aus",
+    "desc": "Ein kleines Gerät, das das Internet auf den Geräten der Kinder sperrt und mit einem Ticket wieder öffnet, so lange du willst."
+   },
+   "install.html": {
+    "label": "Installieren",
+    "title": "Vesper installieren, Schritt für Schritt",
+    "desc": "Vesper installieren, ohne sich mit Computern auszukennen."
+   },
+   "help.html": {
+    "label": "Hilfe",
+    "title": "Hilfe zu Vesper",
+    "desc": "Für den Alltag, bei Problemen, und was gut zu wissen ist."
+   }
+  }
+ }
+}

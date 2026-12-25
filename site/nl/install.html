@@ -1,0 +1,46 @@
+<div class="tete"><div class="large"><h1>Vesper installeren</h1><p>Zes stappen, op volgorde. Voor de laatste stap wordt er niets afgesloten.</p></div></div>
+<section><div class="large"><ol class="etapes">
+<li><div><h2>De FRITZ!Box voorbereiden</h2>
+<p>Vesper heeft een account op je router nodig. Maak er het liefst een speciaal voor Vesper.</p>
+<ol><li>Open thuis op een computer <strong>http://fritz.box</strong> en meld je aan.</li>
+<li>Voeg onder <strong>Systeem</strong>, <strong>FRITZ!Box-gebruikers</strong> een gebruiker toe met de naam <strong>vesper</strong> en een wachtwoord dat je noteert.</li>
+<li>Geef die gebruiker het recht <strong>FRITZ!Box-instellingen</strong>, en verder niets. Sta geen toegang vanaf internet toe.</li>
+<li>Controleer onder <strong>Thuisnetwerk</strong>, bij de <strong>netwerkinstellingen</strong>, of toegang voor toepassingen is toegestaan.</li></ol>
+<div class="note"><p>De namen van de menu's verschillen een beetje per versie. Ontbreekt er een, zet dan de geavanceerde weergave aan in het menu van de router.</p></div></div></li>
+
+<li><div><h2>Vesper op het bord zetten</h2>
+<p>Vesper werkt op <strong>ESP32</strong>- en <strong>ESP32-S3</strong>-borden, niet op andere modellen (C3, C6, S2…).</p>
+<p>Sluit het bord met de USB-kabel aan op de computer en klik op de knop.</p>
+<esp-web-install-button manifest="../firmware/manifest.json"><button class="bouton" slot="activate">Op mijn bord installeren</button>
+<p class="note garde" slot="unsupported">Deze browser kan Vesper niet installeren. Open deze pagina in Chrome of Edge, op een computer.</p>
+<p class="note garde" slot="not-allowed">Voor de installatie is een beveiligde pagina nodig: open deze site met een https-adres.</p></esp-web-install-button>
+<ol><li>De browser toont een lijst. Kies de regel met <strong>USB</strong>, <strong>CP210x</strong> of <strong>CH340</strong>.</li>
+<li>Kies <strong>Install Vesper</strong>. Vink bij een eerste installatie het vakje voor wissen aan (<strong>Erase device</strong>).</li>
+<li>Wacht tot het klaar is, zonder de kabel los te halen.</li></ol>
+<div class="note"><p>Het installatievenster is in het Engels: het is een vrij hulpmiddel van andere makers.</p></div></div></li>
+
+<li><div><h2>Het wachtwoord van het bord lezen</h2>
+<p>Het bord maakt tijdens het instellen een eigen wifi-netwerk. Open in hetzelfde venster <strong>Logs &amp; Console</strong>. Elke tien seconden verschijnt deze Franse tekst (“Mot de passe” betekent wachtwoord):</p>
+<div class="ecran">=== Vesper : premier réglage ===<br>Wi-Fi&nbsp;: Vesper-1A2B<br>Mot de passe&nbsp;: 0123456789<br>Page&nbsp;: http://192.168.4.1/</div>
+<p>Noteer de naam en het wachtwoord: die van jou zijn anders.</p></div></li>
+
+<li><div><h2>Het bord instellen</h2>
+<ol><li>Maak op je telefoon met dat wachtwoord verbinding met de wifi <strong>Vesper-…</strong>. Meldt de telefoon dat er geen internet is, blijf dan verbonden.</li>
+<li>Open <strong>http://192.168.4.1</strong>.</li>
+<li>Vul de pagina in: de wifi van thuis, het account uit stap 1 en een wachtwoord voor de ouders.</li>
+<li>Sla op. Het bord start opnieuw en gaat naar je thuisnetwerk. Zet je telefoon terug op je gewone wifi.</li></ol>
+<div class="note"><p>Het bord kent alleen wifi op 2,4 GHz. Bijna elke router biedt dat aan, onder dezelfde naam als 5 GHz.</p></div></div></li>
+
+<li><div><h2>De apparaten indelen</h2>
+<p>Open <strong>http://vesper.local/parent</strong> op je telefoon.</p>
+<div class="note garde"><p><strong>Je krijgt een beveiligingswaarschuwing, dat is normaal.</strong> Het bord maakt zijn eigen certificaat, dat je telefoon nog niet kent. Kies thuis en op dit adres “Geavanceerd” en daarna “Doorgaan”. Doe dit nooit op een andere site.</p></div>
+<ol><li>Deel eerst elk apparaat van de kinderen in met de knop <strong>Enfant</strong> (kind). Weet je niet welk apparaat welk is, open er dan <strong>http://vesper.local</strong> op en tik op <strong>Identifie-moi</strong> (herken mij).</li>
+<li>Zet de andere apparaten in huis aan: telefoons, tv, printer, verwarming, alarm.</li>
+<li>Tik op <strong>Confiance aux inconnus en ligne</strong> (onbekende apparaten online vertrouwen) om ze in één keer in te delen.</li></ol></div></li>
+
+<li><div><h2>Inschakelen</h2>
+<p>Controleer de lijst: alles met “sera coupé à l'activation” wordt afgesloten. Tik daarna op <strong>Activer le filtrage</strong> (filteren inschakelen).</p>
+<p>Maak een eerste ticket en probeer het op een apparaat van een kind. Haal het bord daarna van de computer en sluit het aan op een lader, buiten bereik van de kinderen.</p>
+<p><a href="help.html">Een probleem of een vraag?</a></p></div></li>
+</ol></div></section>
+<script type="module" src="../vendor/esp-web-tools/install-button.js"></script>

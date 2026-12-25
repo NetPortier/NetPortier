@@ -1,0 +1,46 @@
+<div class="tete"><div class="large"><h1>Install Vesper</h1><p>Six steps, in order. Nothing is cut off before the last one.</p></div></div>
+<section><div class="large"><ol class="etapes">
+<li><div><h2>Prepare the FRITZ!Box</h2>
+<p>Vesper needs an account on your router. It is best to create one just for it.</p>
+<ol><li>On a computer at home, open <strong>http://fritz.box</strong> and log in.</li>
+<li>Under <strong>System</strong>, then <strong>FRITZ!Box Users</strong>, add a user named <strong>vesper</strong>, with a password that you write down.</li>
+<li>Give it the <strong>FRITZ!Box Settings</strong> right, and nothing else. Do not allow access from the internet.</li>
+<li>Under <strong>Home Network</strong>, then the <strong>network settings</strong>, check that access for applications is allowed.</li></ol>
+<div class="note"><p>Menu names vary a little from one version to another. If one is missing, turn on the advanced view in the router's menu.</p></div></div></li>
+
+<li><div><h2>Put Vesper on the board</h2>
+<p>Vesper installs on <strong>ESP32</strong> and <strong>ESP32-S3</strong> boards, not on other models (C3, C6, S2…).</p>
+<p>Connect the board to the computer with the USB cable, then click the button.</p>
+<esp-web-install-button manifest="../firmware/manifest.json"><button class="bouton" slot="activate">Install on my board</button>
+<p class="note garde" slot="unsupported">This browser cannot install Vesper. Open this page in Chrome or Edge, on a computer.</p>
+<p class="note garde" slot="not-allowed">Installing requires a secure page: open this site with an https address.</p></esp-web-install-button>
+<ol><li>The browser shows a list. Choose the line that mentions <strong>USB</strong>, <strong>CP210x</strong> or <strong>CH340</strong>.</li>
+<li>Choose <strong>Install Vesper</strong>. For a first installation, tick the erase box (<strong>Erase device</strong>).</li>
+<li>Wait until it finishes, without unplugging.</li></ol>
+<div class="note"><p>The installation window is a free tool made by other people.</p></div></div></li>
+
+<li><div><h2>Read the board's password</h2>
+<p>The board creates its own Wi-Fi while you set it up. In the same window, open <strong>Logs &amp; Console</strong>. This message, in French, appears every ten seconds (“Mot de passe” means password):</p>
+<div class="ecran">=== Vesper : premier réglage ===<br>Wi-Fi&nbsp;: Vesper-1A2B<br>Mot de passe&nbsp;: 0123456789<br>Page&nbsp;: http://192.168.4.1/</div>
+<p>Write down the name and the password: yours will be different.</p></div></li>
+
+<li><div><h2>Set up the board</h2>
+<ol><li>On your phone, join the <strong>Vesper-…</strong> Wi-Fi with that password. If it says there is no internet, stay connected.</li>
+<li>Open <strong>http://192.168.4.1</strong>.</li>
+<li>Fill in the page: your home Wi-Fi, the account from step 1, and a password for the parents.</li>
+<li>Save. The board restarts and joins your home network. Put your phone back on your usual Wi-Fi.</li></ol>
+<div class="note"><p>The board only knows 2.4 GHz Wi-Fi. Almost every router offers it, under the same name as 5 GHz.</p></div></div></li>
+
+<li><div><h2>Sort the devices</h2>
+<p>Open <strong>http://vesper.local/parent</strong> on your phone.</p>
+<div class="note garde"><p><strong>A security warning appears, and that is normal.</strong> The board makes its own certificate, which your phone does not know yet. At home and at this address, choose “Advanced”, then “Proceed”. Never do this on another site.</p></div>
+<ol><li>First sort each of the children's devices with the <strong>Enfant</strong> (child) button. To tell which is which, open <strong>http://vesper.local</strong> on it and tap <strong>Identifie-moi</strong> (identify me).</li>
+<li>Turn on the other devices in the house: phones, TV, printer, heating, alarm.</li>
+<li>Tap <strong>Confiance aux inconnus en ligne</strong> (trust unknown devices online) to sort them all at once.</li></ol></div></li>
+
+<li><div><h2>Switch it on</h2>
+<p>Check the list: everything marked “sera coupé à l'activation” will be cut off. Then tap <strong>Activer le filtrage</strong> (turn on filtering).</p>
+<p>Create a first ticket and try it on a child's device. Then unplug the board from the computer and plug it into a charger, out of the children's reach.</p>
+<p><a href="help.html">A problem, a question?</a></p></div></li>
+</ol></div></section>
+<script type="module" src="../vendor/esp-web-tools/install-button.js"></script>

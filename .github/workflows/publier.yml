@@ -1,0 +1,58 @@
+# À chaque changement : essais. Sur main : firmware compilé et site publié.
+# À activer une fois : Settings > Pages > Source : GitHub Actions.
+name: Essais et site
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  essais:
+    runs-on: macos-latest   # les essais s'appuient sur CommonCrypto
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: ArduinoJson
+        run: git clone --depth 1 --branch v7.4.3 https://github.com/bblanchon/ArduinoJson.git "$RUNNER_TEMP/aj"
+      - run: ARDUINOJSON="$RUNNER_TEMP/aj/src" ./test/run.sh
+      - run: SAN=thread ARDUINOJSON="$RUNNER_TEMP/aj/src" ./test/run.sh Tickets Asks
+
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # numéro de version tiré des étiquettes git
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('platformio.ini') }}
+      - run: pip install platformio
+      - run: pio run
+      - run: python3 scripts/build_site.py --strict _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publier:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [essais, site]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.p.outputs.page_url }}
+    concurrency: pages
+    steps:
+      - id: p
+        uses: actions/deploy-pages@v4

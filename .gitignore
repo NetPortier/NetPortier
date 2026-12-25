@@ -1,0 +1,6 @@
+.pio/
+.vscode/
+src/core/assets_gen.h
+test/build/
+_site/
+src/idf_component.yml

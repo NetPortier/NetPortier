@@ -1,0 +1,46 @@
+<div class="tete"><div class="large"><h1>Vesper installieren</h1><p>Sechs Schritte, der Reihe nach. Vor dem letzten wird nichts gesperrt.</p></div></div>
+<section><div class="large"><ol class="etapes">
+<li><div><h2>Die FRITZ!Box vorbereiten</h2>
+<p>Vesper braucht ein Konto auf deinem Router. Am besten legst du eines nur dafür an.</p>
+<ol><li>Öffne zu Hause an einem Computer <strong>http://fritz.box</strong> und melde dich an.</li>
+<li>Füge unter <strong>System</strong>, <strong>FRITZ!Box-Benutzer</strong> einen Benutzer namens <strong>vesper</strong> hinzu, mit einem Kennwort, das du dir notierst.</li>
+<li>Gib ihm das Recht <strong>FRITZ!Box Einstellungen</strong> und sonst nichts. Erlaube keinen Zugang aus dem Internet.</li>
+<li>Prüfe unter <strong>Heimnetz</strong> in den <strong>Netzwerkeinstellungen</strong>, ob der Zugriff für Anwendungen zugelassen ist.</li></ol>
+<div class="note"><p>Die Menünamen unterscheiden sich je nach Version ein wenig. Fehlt einer, schalte im Menü des Routers die erweiterte Ansicht ein.</p></div></div></li>
+
+<li><div><h2>Vesper auf das Board bringen</h2>
+<p>Vesper läuft auf <strong>ESP32</strong>- und <strong>ESP32-S3</strong>-Boards, nicht auf anderen Modellen (C3, C6, S2…).</p>
+<p>Verbinde das Board über das USB-Kabel mit dem Computer und klicke auf den Knopf.</p>
+<esp-web-install-button manifest="../firmware/manifest.json"><button class="bouton" slot="activate">Auf meinem Board installieren</button>
+<p class="note garde" slot="unsupported">Dieser Browser kann Vesper nicht installieren. Öffne diese Seite in Chrome oder Edge, an einem Computer.</p>
+<p class="note garde" slot="not-allowed">Für die Installation ist eine sichere Seite nötig: Öffne diese Website mit einer https-Adresse.</p></esp-web-install-button>
+<ol><li>Der Browser zeigt eine Liste. Wähle die Zeile mit <strong>USB</strong>, <strong>CP210x</strong> oder <strong>CH340</strong>.</li>
+<li>Wähle <strong>Install Vesper</strong>. Setze bei der ersten Installation das Häkchen zum Löschen (<strong>Erase device</strong>).</li>
+<li>Warte bis zum Ende, ohne das Kabel abzuziehen.</li></ol>
+<div class="note"><p>Das Installationsfenster ist auf Englisch: Es ist ein freies Werkzeug von anderen Entwicklern.</p></div></div></li>
+
+<li><div><h2>Das Passwort des Boards ablesen</h2>
+<p>Während der Einrichtung öffnet das Board ein eigenes WLAN. Öffne im selben Fenster <strong>Logs &amp; Console</strong>. Alle zehn Sekunden erscheint diese französische Meldung („Mot de passe“ heißt Passwort):</p>
+<div class="ecran">=== Vesper : premier réglage ===<br>Wi-Fi&nbsp;: Vesper-1A2B<br>Mot de passe&nbsp;: 0123456789<br>Page&nbsp;: http://192.168.4.1/</div>
+<p>Notiere Name und Passwort: Deine lauten anders.</p></div></li>
+
+<li><div><h2>Das Board einrichten</h2>
+<ol><li>Verbinde dein Handy mit diesem Passwort mit dem WLAN <strong>Vesper-…</strong>. Falls es meldet, dass es kein Internet gibt, bleib verbunden.</li>
+<li>Öffne <strong>http://192.168.4.1</strong>.</li>
+<li>Fülle die Seite aus: dein WLAN zu Hause, das Konto aus Schritt 1 und ein Passwort für die Eltern.</li>
+<li>Speichere. Das Board startet neu und verbindet sich mit deinem Heimnetz. Wechsle mit dem Handy zurück in dein gewohntes WLAN.</li></ol>
+<div class="note"><p>Das Board kennt nur WLAN mit 2,4 GHz. Fast jeder Router bietet es an, unter demselben Namen wie 5 GHz.</p></div></div></li>
+
+<li><div><h2>Die Geräte einordnen</h2>
+<p>Öffne <strong>http://vesper.local/parent</strong> auf deinem Handy.</p>
+<div class="note garde"><p><strong>Es erscheint eine Sicherheitswarnung, das ist normal.</strong> Das Board erstellt sein eigenes Zertifikat, das dein Handy noch nicht kennt. Wähle zu Hause und bei dieser Adresse „Erweitert“ und dann „Weiter“. Tu das nie auf einer anderen Website.</p></div>
+<ol><li>Ordne zuerst jedes Gerät der Kinder mit dem Knopf <strong>Enfant</strong> (Kind) ein. Um herauszufinden, welches welches ist, öffne darauf <strong>http://vesper.local</strong> und tippe auf <strong>Identifie-moi</strong> (erkenne mich).</li>
+<li>Schalte die anderen Geräte im Haus ein: Handys, Fernseher, Drucker, Heizung, Alarmanlage.</li>
+<li>Tippe auf <strong>Confiance aux inconnus en ligne</strong> (unbekannten Geräten online vertrauen), um sie alle auf einmal einzuordnen.</li></ol></div></li>
+
+<li><div><h2>Einschalten</h2>
+<p>Prüfe die Liste: Alles mit dem Vermerk „sera coupé à l'activation“ wird gesperrt. Tippe dann auf <strong>Activer le filtrage</strong> (Filter einschalten).</p>
+<p>Erstelle ein erstes Ticket und probiere es auf dem Gerät eines Kindes aus. Trenne das Board danach vom Computer und schließe es an ein Ladegerät an, außer Reichweite der Kinder.</p>
+<p><a href="help.html">Ein Problem, eine Frage?</a></p></div></li>
+</ol></div></section>
+<script type="module" src="../vendor/esp-web-tools/install-button.js"></script>

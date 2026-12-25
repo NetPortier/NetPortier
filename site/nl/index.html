@@ -1,0 +1,31 @@
+<section class="soir" style="padding:0"><div class="large"><div class="texte">
+<h1>Internet gaat vanzelf uit. Een ticket zet het weer aan.</h1>
+<p>Vesper is een klein kastje dat je thuis aansluit. De apparaten van de kinderen hebben geen internet, behalve als je ze een ticket geeft: 15 minuten, een uur, wat je maar wilt.</p>
+<p><a class="bouton" href="install.html">Vesper installeren</a></p></div>
+<div class="scene" id="scene"><!--scene: Een huis in de avond. Een van de ramen licht op als internet open is.--></div></div></section>
+<div class="billet"><div class="large"><p>Voorbeeldticket<br><span class="code" id="ticket">482 913</span></p>
+<form id="demo" data-wrong="Deze code klopt niet. Neem de zes cijfers van het ticket over." data-open="Internet is open op deze tablet, hier voor 10 seconden. In het echt zo lang als je zelf kiest." data-over="De tijd is om: internet is vanzelf uitgegaan. De code is gebruikt, er is een nieuwe nodig."><div><label for="code">Typ deze code op de tablet</label><input id="code" inputmode="numeric" maxlength="7" autocomplete="off"></div>
+<button class="bouton" type="submit">Internet openen</button></form><p class="retour" id="retour" role="status"></p></div></div>
+
+<section><div class="large"><h2>Zo werkt het thuis</h2>
+<ul class="regles">
+<li><strong>De kinderen</strong><span>Standaard geen internet. Ze typen een code of scannen een QR-code, en internet gaat op dat apparaat open voor de gekozen tijd. Ze kunnen ook zelf tijd vragen op hun eigen pagina.</span></li>
+<li><strong>De ouders</strong><span>Hun apparaten worden nooit afgesloten. Thuis maken ze met hun telefoon tickets, geven ze extra tijd of sluiten ze de toegang af.</span></li>
+<li><strong>Nieuwkomers</strong><span>Een onbekend apparaat blijft afgesloten tot een ouder het indeelt. Het wifi-adres van een telefoon veranderen helpt dus niet.</span></li>
+<li><strong>Het thuisnetwerk</strong><span>Dat blijft werken zonder internet: de printer of een bestandsserver blijft bereikbaar.</span></li>
+</ul></div></section>
+
+<section class="pale"><div class="large deux"><div><h2>Wat je nodig hebt</h2><ul>
+<li><strong>Een FRITZ!Box</strong> als internetrouter. Die sluit internet af, Vesper vertelt wat er moet gebeuren. Met een andere router werkt het niet.</li>
+<li><strong>Een ESP32-bord</strong> met 4 MB geheugen, voor een paar euro te koop als “ESP32 DevKit”.</li>
+<li><strong>Een USB-kabel</strong> die ook gegevens doorgeeft, en een telefoonlader om het bord daarna te voeden.</li>
+<li><strong>Een computer</strong> met Chrome of Edge, alleen voor de installatie.</li></ul></div>
+<div><h2>Wat Vesper niet doet</h2><ul>
+<li>Het ziet geen 4G of 5G: een telefoon met een databundel houdt internet.</li>
+<li>Het filtert geen websites. Internet is open of dicht.</li>
+<li>Het stuurt geen meldingen: een kind dat tijd vraagt, moet het je ook zelf zeggen.</li>
+<li>Het houdt geen heel handige tiener tegen die het adres van een apparaat van een ouder kopieert.</li></ul></div></div></section>
+
+<section><div class="large"><h2>Klaar om het te proberen?</h2><p>Je installeert het vanuit je browser, zonder software te downloaden. In het begin kijkt Vesper alleen mee, zonder iets af te
+sluiten: jij bepaalt wanneer het begint.</p><p><a class="bouton" href="install.html">Vesper installeren</a></p></div></section>
+<script src="../demo.js"></script>

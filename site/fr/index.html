@@ -1,0 +1,32 @@
+<section class="soir" style="padding:0"><div class="large"><div class="texte">
+<h1>Internet s'éteint tout seul. Un ticket le rallume.</h1>
+<p>Vesper est un petit boîtier à brancher chez soi. Les appareils des enfants n'ont pas internet, sauf quand tu leur donnes
+un ticket : 15 minutes, une heure, ce que tu veux.</p>
+<p><a class="bouton" href="install.html">Installer Vesper</a></p></div>
+<div class="scene" id="scene"><!--scene: Une maison le soir. Une de ses fenêtres s'allume quand internet est ouvert.--></div></div></section>
+<div class="billet"><div class="large"><p>Ticket de démonstration<br><span class="code" id="ticket">482 913</span></p>
+<form id="demo" data-wrong="Ce code ne correspond pas. Recopie les six chiffres du ticket." data-open="Internet est ouvert sur cette tablette, pour 10 secondes ici. En vrai, pour la durée que tu choisis." data-over="Temps écoulé : internet s'est coupé tout seul. Le code a servi, il en faut un nouveau."><div><label for="code">Tape ce code sur la tablette</label><input id="code" inputmode="numeric" maxlength="7" autocomplete="off"></div>
+<button class="bouton" type="submit">Ouvrir internet</button></form><p class="retour" id="retour" role="status"></p></div></div>
+
+<section><div class="large"><h2>Comment ça marche à la maison</h2>
+<ul class="regles">
+<li><strong>Les enfants</strong><span>Pas d'internet par défaut. Ils tapent un code ou scannent un QR code, et internet s'ouvre sur cet appareil pour la durée prévue. Ils peuvent aussi demander du temps depuis leur page.</span></li>
+<li><strong>Les parents</strong><span>Leurs appareils ne sont jamais coupés. Depuis leur téléphone, à la maison, ils créent des tickets, prolongent ou coupent un accès.</span></li>
+<li><strong>Les nouveaux venus</strong><span>Un appareil inconnu est coupé tant qu'un parent ne l'a pas rangé. Changer l'adresse Wi-Fi d'un téléphone ne permet donc pas de passer à travers.</span></li>
+<li><strong>Le réseau de la maison</strong><span>Il continue de marcher sans internet : l'imprimante ou un serveur de fichiers restent accessibles.</span></li>
+</ul></div></section>
+
+<section class="pale"><div class="large deux"><div><h2>Ce qu'il te faut</h2><ul>
+<li><strong>Une FRITZ!Box</strong> comme box internet. C'est elle qui coupe, Vesper lui dit quoi faire. Il ne marche avec aucune autre box.</li>
+<li><strong>Une carte ESP32</strong> avec 4 Mo de mémoire, vendue quelques euros sous le nom « ESP32 DevKit ».</li>
+<li><strong>Un câble USB</strong> qui transporte les données, et un chargeur de téléphone pour l'alimenter ensuite.</li>
+<li><strong>Un ordinateur</strong> avec Chrome ou Edge, seulement pour l'installation.</li></ul></div>
+<div><h2>Ce que Vesper ne fait pas</h2><ul>
+<li>Il ne voit pas la 4G ni la 5G : un téléphone avec un forfait garde internet.</li>
+<li>Il ne filtre pas les sites. Internet est ouvert ou fermé.</li>
+<li>Il n'envoie pas de notification : l'enfant qui demande du temps doit aussi te prévenir.</li>
+<li>Il n'arrête pas un adolescent très doué qui copie l'adresse d'un appareil de parent.</li></ul></div></div></section>
+
+<section><div class="large"><h2>Prêt à essayer ?</h2><p>L'installation se fait depuis ton navigateur, sans logiciel à télécharger. Au début, Vesper
+regarde sans rien couper : tu décides du moment où il commence.</p><p><a class="bouton" href="install.html">Installer Vesper</a></p></div></section>
+<script src="../demo.js"></script>
