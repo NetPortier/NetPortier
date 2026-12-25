@@ -53,6 +53,7 @@ def skeleton(html):
     """Les balises d'une page, sans ses textes : identiques dans chaque langue."""
     html = re.sub(r"<!--.*?-->", "<!---->", html, flags=re.S)
     html = re.sub(r'data-(wrong|open|over)="[^"]*"', r"data-\1", html)
+    html = re.sub(r'alt="[^"]*"', "alt", html)
     return re.findall(r"<[^>]+>", html)
 
 
