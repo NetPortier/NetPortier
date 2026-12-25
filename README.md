@@ -1,10 +1,11 @@
 # Vesper
 
-**Internet coupé par défaut sur les appareils des enfants, ouvert avec un
-ticket.** Vesper est un petit boîtier ESP32 qui pilote une FRITZ!Box : un
-parent crée un ticket (un code et un QR code) pour une durée choisie, l'enfant
-le tape, internet s'ouvre sur son appareil puis se recoupe tout seul. Le réseau
-local, lui, reste accessible.
+**Choisir quels appareils de la maison ont internet, et pour combien de
+temps.** Vesper est un petit boîtier ESP32 qui pilote une FRITZ!Box : chaque
+appareil est toujours ouvert, ou coupé et ouvert à la demande. Un parent ouvre
+depuis son téléphone ou donne un ticket (un code et un QR code) ; le temps
+écoulé, internet se recoupe tout seul. Un appareil inconnu est coupé d'office.
+Le réseau local, lui, reste accessible.
 
 **Pour l'installer, pas besoin de lire la suite** : le
 [site du projet](https://vesper-network.github.io/Vesper/) guide pas à pas,

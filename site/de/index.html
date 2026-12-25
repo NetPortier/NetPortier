@@ -1,18 +1,32 @@
-<section class="soir" style="padding:0"><div class="large"><div class="texte">
-<h1>Das Internet geht von selbst aus. Ein Ticket schaltet es wieder ein.</h1>
-<p>Vesper ist ein kleines Gerät, das du zu Hause anschließt. Die Geräte der Kinder haben kein Internet, außer du gibst ihnen ein Ticket: 15 Minuten, eine Stunde, so viel du willst.</p>
+<section class="soir"><div class="large"><div class="texte">
+<h1>Bestimme, welche Geräte Internet haben, und wie lange.</h1>
+<p>Vesper ist ein kleines Gerät, das du zu Hause anschließt. Zusammen mit deiner FRITZ!Box öffnet oder sperrt es das Internet für jedes Gerät einzeln. Ist die Zeit um, sperrt es von selbst.</p>
 <p><a class="bouton" href="install.html">Vesper installieren</a></p></div>
-<div class="scene" id="scene"><!--scene: Ein Haus am Abend. Eines der Fenster leuchtet auf, wenn das Internet offen ist.--></div></div></section>
-<div class="billet"><div class="large"><p>Beispielticket<br><span class="code" id="ticket">482 913</span></p>
-<form id="demo" data-wrong="Dieser Code stimmt nicht. Übertrage die sechs Ziffern vom Ticket." data-open="Das Internet ist auf diesem Tablet offen, hier für 10 Sekunden. In Wirklichkeit so lange, wie du es festlegst." data-over="Die Zeit ist um: Das Internet hat sich von selbst abgeschaltet. Der Code ist verbraucht, es braucht einen neuen."><div><label for="code">Gib diesen Code auf dem Tablet ein</label><input id="code" inputmode="numeric" maxlength="7" autocomplete="off"></div>
+<div class="tableau"><h2>Probier es aus: Du entscheidest</h2>
+<ul class="appareils" id="appareils" data-always="immer offen" data-cut="gesperrt" data-left="noch">
+<li class="ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span class="nom">Handy eines Elternteils</span><span class="etat">immer offen</span><span class="gestes" role="group" aria-label="Handy eines Elternteils"></span></li>
+<li class="ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8"/></svg><span class="nom">Fernseher</span><span class="etat">immer offen</span><span class="gestes" role="group" aria-label="Fernseher"></span></li>
+<li class="" id="tablette"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></svg><span class="nom">Tablet</span><span class="etat">gesperrt</span><span class="gestes" role="group" aria-label="Tablet"><button type="button" data-min="15">15 Min.</button><button type="button" data-min="60">1 Std.</button><button type="button" class="fermer" hidden>Sperren</button></span></li>
+<li class=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5v.01M18 13.5v.01"/></svg><span class="nom">Spielkonsole</span><span class="etat">gesperrt</span><span class="gestes" role="group" aria-label="Spielkonsole"><button type="button" data-min="15">15 Min.</button><button type="button" data-min="60">1 Std.</button><button type="button" class="fermer" hidden>Sperren</button></span></li>
+<li class=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.1.9-1.1 1.7M12 16.8v.01"/></svg><span class="nom">Unbekanntes Gerät</span><span class="etat">gesperrt</span><span class="gestes" role="group" aria-label="Unbekanntes Gerät"><button type="button" class="confiance">Vertrauen</button></span></li>
+</ul></div></div></section>
+<div class="billet"><div class="large"><p>Ein Code für das Tablet<br><span class="code" id="ticket">482 913</span></p>
+<form id="demo" data-wrong="Dieser Code stimmt nicht. Übertrage die sechs Ziffern." data-ok="Das Tablet hat 15 Minuten Internet. Der Code ist verbraucht, hier ist ein neuer."><div><label for="code">Gib ihn hier ein, wie ein Kind es täte</label><input id="code" inputmode="numeric" maxlength="7" autocomplete="off"></div>
 <button class="bouton" type="submit">Internet öffnen</button></form><p class="retour" id="retour" role="status"></p></div></div>
 
-<section><div class="large"><h2>So funktioniert es zu Hause</h2>
+<section><div class="large"><h2>Für jedes Gerät eine eigene Regel</h2>
 <ul class="regles">
-<li><strong>Die Kinder</strong><span>Standardmäßig kein Internet. Sie geben einen Code ein oder scannen einen QR-Code, und das Internet öffnet sich auf diesem Gerät für die festgelegte Zeit. Auf ihrer eigenen Seite können sie auch um Zeit bitten.</span></li>
-<li><strong>Die Eltern</strong><span>Ihre Geräte werden nie gesperrt. Zu Hause erstellen sie mit dem Handy Tickets, verlängern einen Zugang oder beenden ihn.</span></li>
-<li><strong>Neue Geräte</strong><span>Ein unbekanntes Gerät bleibt gesperrt, bis ein Elternteil es einordnet. Die WLAN-Adresse des Handys zu ändern hilft also nicht.</span></li>
-<li><strong>Das Heimnetz</strong><span>Es funktioniert auch ohne Internet: Der Drucker oder ein Dateiserver bleibt erreichbar.</span></li>
+<li><strong>Immer offen</strong><span>Deine eigenen Geräte, der Fernseher, der Drucker: Was du als vertrauenswürdig einstufst, wird nie gesperrt.</span></li>
+<li><strong>Offen auf Anfrage</strong><span>Das Tablet, die Konsole, das Handy eines Kindes: standardmäßig kein Internet, nur so lange, wie du es erlaubst.</span></li>
+<li><strong>Unbekannt, also gesperrt</strong><span>Ein neues Gerät hat kein Internet, bis du es eingeordnet hast. Die WLAN-Adresse eines Handys zu ändern reicht also nicht, um die Sperre zu umgehen.</span></li>
+<li><strong>Kein Internet, aber das Heimnetz</strong><span>Ein gesperrtes Gerät behält das lokale Netz: Es kann weiter drucken oder Filme von einem Server im Haus abspielen.</span></li>
+</ul></div></section>
+
+<section class="pale"><div class="large"><h2>Drei Wege zum Öffnen</h2>
+<ul class="regles">
+<li><strong>Du öffnest</strong><span>Zu Hause, mit deinem Handy: 15 Minuten, eine Stunde oder eine andere Dauer. Du kannst verlängern oder früher sperren.</span></li>
+<li><strong>Du gibst ein Ticket</strong><span>Ein sechsstelliger Code oder ein QR-Code, der einmal gilt. Die Zeit läuft ab der Nutzung, nicht ab der Übergabe.</span></li>
+<li><strong>Du wirst gefragt</strong><span>Von einem gesperrten Gerät aus bittet ein Kind um ein paar Minuten und sagt, wofür. Du stimmst zu, änderst die Dauer oder lehnst ab.</span></li>
 </ul></div></section>
 
 <section><div class="large objet"><figure><img src="../boitier.jpg" width="1000" height="985" loading="lazy" alt="Ein kleines schwarzes Gehäuse mit durchsichtigem Deckel und der Aufschrift Vesper. Darin sind die Platine und ihre zwei USB-C-Anschlüsse zu sehen.">
@@ -29,6 +43,7 @@
 <div><h2>Was Vesper nicht kann</h2><ul>
 <li>4G und 5G sieht es nicht: Ein Handy mit Datentarif behält sein Internet.</li>
 <li>Es filtert keine Websites. Das Internet ist offen oder gesperrt.</li>
+<li>Es hat keinen Zeitplan: Es sperrt nicht „jeden Abend um 21 Uhr“. Die Zeit gibst immer du frei.</li>
 <li>Es verschickt keine Benachrichtigungen: Wer um Zeit bittet, muss dir auch Bescheid sagen.</li>
 <li>Sehr geschickte Jugendliche, die die Adresse eines Elterngeräts kopieren, hält es nicht auf.</li></ul></div></div></section>
 

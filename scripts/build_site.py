@@ -52,8 +52,7 @@ ENTRY = """<!doctype html>
 def skeleton(html):
     """Les balises d'une page, sans ses textes : identiques dans chaque langue."""
     html = re.sub(r"<!--.*?-->", "<!---->", html, flags=re.S)
-    html = re.sub(r'data-(wrong|open|over)="[^"]*"', r"data-\1", html)
-    html = re.sub(r'alt="[^"]*"', "alt", html)
+    html = re.sub(r'\b(data-(?:wrong|ok|always|cut|left)|alt|aria-label)="[^"]*"', r"\1", html)
     return re.findall(r"<[^>]+>", html)
 
 
@@ -79,10 +78,7 @@ def main():
     version = git("describe", "--tags", "--always") or "locale"
     with open(os.path.join(ROOT, "site", "texts.json"), encoding="utf-8") as f:
         texts = json.load(f)
-    with open(os.path.join(ROOT, "site", "scene.svg"), encoding="utf-8") as f:
-        scene = f.read().strip()
     os.remove(os.path.join(out, "texts.json"))
-    os.remove(os.path.join(out, "scene.svg"))
     reference = {}
     for lang in LANGS:
         t = texts[lang]
@@ -92,7 +88,6 @@ def main():
                 body = f.read()
             if skeleton(body) != reference.setdefault(name, skeleton(body)):
                 sys.exit(f"site/{lang}/{name} n'a pas la même structure que site/{LANGS[0]}/{name} : traduction incomplète ?")
-            body = re.sub(r"<!--scene: (.*?)-->", lambda m: scene.replace("@LABEL@", m.group(1)), body)
             nav = "\n".join(f'<a href="{n}"{" aria-current=page" if n == name else ""}>{p["label"]}</a>'
                             for n, p in t["pages"].items())
             langs = "\n".join(f'<a href="../{c}/{name}" lang="{c}" hreflang="{c}" title="{texts[c]["name"]}"'

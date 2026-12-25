@@ -6,7 +6,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:1rem}
 body{margin:0;background:#fff;color:var(--encre);font:1.125rem/1.6 Atkinson,Verdana,sans-serif}
 h1,h2,h3,.marque,.code{font-family:Bricolage,"Trebuchet MS",sans-serif;line-height:1.12;text-wrap:balance}
-h1{font-size:clamp(2.3rem,6vw,4.1rem);font-weight:750;letter-spacing:-.025em;margin:0 0 1.1rem}
+h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:750;letter-spacing:-.025em;margin:0 0 1.1rem}
 h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:700;letter-spacing:-.015em;margin:0 0 1rem}
 h3{font-size:1.25rem;font-weight:700;margin:0 0 .4rem}
 p,ul,ol{margin:0 0 1rem;max-width:62ch}li{margin:.35rem 0}
@@ -25,11 +25,24 @@ a{color:#1c559f;text-underline-offset:.18em}
 .bouton:hover{background:#ffc164}
 
 .soir{background:var(--nuit);color:#fff;overflow:hidden}
-.soir .large{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:end;padding-top:clamp(2rem,6vw,4.5rem)}
-.soir .texte{padding-bottom:clamp(2rem,6vw,4.5rem)}.soir .texte p{font-size:1.25rem}
-.scene{position:relative}.scene svg{display:block;width:100%;height:auto}
-.vitre{fill:#0f2247;transition:fill .5s}.allumee .vitre.moi{fill:var(--lampe)}
-.lueur{opacity:0;transition:opacity .5s}.allumee .lueur{opacity:1}
+.soir .large{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:center;gap:2.5rem 4rem;padding-block:0}
+.soir .texte p{font-size:1.25rem}
+/* Chaque appareil est au bout d'un fil : plein quand internet passe, rompu sinon. */
+.tableau h2{font-size:1.25rem;margin:0 0 .6rem}
+.appareils{list-style:none;margin:0;padding:0 0 0 2.6rem;position:relative;max-width:none}
+.appareils li{position:relative;display:grid;grid-template-columns:2rem 1fr auto;column-gap:.9rem;align-items:center;min-height:5.1rem;margin:0;border-radius:6px}
+.appareils li::before,.appareils li::after{content:"";position:absolute;left:-2.6rem;background:var(--fil)}
+.appareils li::before{top:0;bottom:0;width:4px;--fil:var(--lampe)}
+.appareils li:first-child::before{top:50%}.appareils li:last-child::before{bottom:50%}
+.appareils li::after{top:calc(50% - 2px);height:4px;width:2.1rem;transform-origin:left;transform:scaleX(.3);--fil:var(--lampe);transition:transform .35s}
+.appareils li.ouvert::after{transform:none}
+.appareils svg{width:2rem;height:2rem;fill:none;stroke:#8fb1e0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;grid-row:1/3;transition:stroke .35s}
+.appareils .ouvert svg{stroke:var(--lampe)}
+.nom{font-weight:700;align-self:end;line-height:1.25}.etat{grid-column:2;align-self:start;color:#c3d6f2;font-size:1rem;font-variant-numeric:tabular-nums}
+.ouvert .etat{color:var(--papier)}
+.gestes{grid-column:3;grid-row:1/3;display:flex;gap:.5rem}
+.gestes button{font:700 1rem/1 Atkinson,Verdana,sans-serif;min-height:2.75rem;padding:0 .9rem;border:2px solid #8fb1e0;border-radius:8px;background:none;color:#fff;cursor:pointer}
+.gestes button:hover{background:#fff;color:var(--encre);border-color:#fff}[hidden]{display:none!important}
 .billet{background:var(--papier);color:var(--encre)}
 .billet .large{display:grid;grid-template-columns:auto 1fr;gap:1.2rem 2.5rem;align-items:center;padding-block:1.6rem}
 .billet p{margin:0}.code{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:750;letter-spacing:.1em;font-variant-numeric:tabular-nums}
@@ -64,8 +77,9 @@ summary{font:700 1.2rem/1.35 Bricolage,sans-serif;padding:1rem 0;cursor:pointer}
 .tete{background:var(--nuit);color:#fff;padding-block:clamp(2rem,6vw,4rem)}.tete h1{font-size:clamp(2rem,5vw,3.2rem)}.tete p{font-size:1.2rem;margin:0}
 footer{background:var(--nuit);color:#fff;padding-block:2rem;font-size:1rem}footer a{color:#fff}footer p{margin:.3rem 0;max-width:80ch}
 @media(max-width:760px){
- .soir .large,.deux,.objet{grid-template-columns:1fr}.soir .texte{padding-bottom:0}.scene{max-width:24rem;margin-inline:auto}
+ .soir .large,.deux,.objet{grid-template-columns:1fr}
  .billet .large{grid-template-columns:1fr}.billet form{justify-self:start}
  .regles li{grid-template-columns:1fr}.etapes>li{grid-template-columns:1fr;gap:.6rem}
 }
+@media(max-width:420px){.appareils{padding-left:1.6rem}.appareils li::before,.appareils li::after{left:-1.6rem}.appareils li::after{width:1.2rem}.appareils li{column-gap:.6rem}.gestes{gap:.35rem}.gestes button{padding:0 .6rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}

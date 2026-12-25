@@ -1,18 +1,32 @@
-<section class="soir" style="padding:0"><div class="large"><div class="texte">
-<h1>The internet switches itself off. A ticket turns it back on.</h1>
-<p>Vesper is a small box you plug in at home. The children's devices have no internet, except when you give them a ticket: 15 minutes, an hour, whatever you like.</p>
+<section class="soir"><div class="large"><div class="texte">
+<h1>Choose which devices have internet, and for how long.</h1>
+<p>Vesper is a small box you plug in at home. Together with your FRITZ!Box, it opens or cuts the internet device by device. When the time is up, it cuts off by itself.</p>
 <p><a class="bouton" href="install.html">Install Vesper</a></p></div>
-<div class="scene" id="scene"><!--scene: A house in the evening. One of its windows lights up when the internet is open.--></div></div></section>
-<div class="billet"><div class="large"><p>Demo ticket<br><span class="code" id="ticket">482 913</span></p>
-<form id="demo" data-wrong="That code doesn't match. Copy the six digits from the ticket." data-open="The internet is open on this tablet, for 10 seconds here. In real life, for as long as you choose." data-over="Time's up: the internet switched itself off. That code has been used, so a new one is needed."><div><label for="code">Type this code on the tablet</label><input id="code" inputmode="numeric" maxlength="7" autocomplete="off"></div>
+<div class="tableau"><h2>Try it: you decide</h2>
+<ul class="appareils" id="appareils" data-always="always open" data-cut="cut off" data-left="left:">
+<li class="ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span class="nom">A parent's phone</span><span class="etat">always open</span><span class="gestes" role="group" aria-label="A parent's phone"></span></li>
+<li class="ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8"/></svg><span class="nom">Television</span><span class="etat">always open</span><span class="gestes" role="group" aria-label="Television"></span></li>
+<li class="" id="tablette"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></svg><span class="nom">Tablet</span><span class="etat">cut off</span><span class="gestes" role="group" aria-label="Tablet"><button type="button" data-min="15">15 min</button><button type="button" data-min="60">1 h</button><button type="button" class="fermer" hidden>Cut off</button></span></li>
+<li class=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5v.01M18 13.5v.01"/></svg><span class="nom">Game console</span><span class="etat">cut off</span><span class="gestes" role="group" aria-label="Game console"><button type="button" data-min="15">15 min</button><button type="button" data-min="60">1 h</button><button type="button" class="fermer" hidden>Cut off</button></span></li>
+<li class=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.1.9-1.1 1.7M12 16.8v.01"/></svg><span class="nom">Unknown device</span><span class="etat">cut off</span><span class="gestes" role="group" aria-label="Unknown device"><button type="button" class="confiance">Trust it</button></span></li>
+</ul></div></div></section>
+<div class="billet"><div class="large"><p>A code for the tablet<br><span class="code" id="ticket">482 913</span></p>
+<form id="demo" data-wrong="That code doesn't match. Copy the six digits." data-ok="The tablet has internet for 15 minutes. That code has been used, here is another."><div><label for="code">Type it here, as a child would</label><input id="code" inputmode="numeric" maxlength="7" autocomplete="off"></div>
 <button class="bouton" type="submit">Open the internet</button></form><p class="retour" id="retour" role="status"></p></div></div>
 
-<section><div class="large"><h2>How it works at home</h2>
+<section><div class="large"><h2>A rule for each device</h2>
 <ul class="regles">
-<li><strong>Children</strong><span>No internet by default. They type a code or scan a QR code, and the internet opens on that device for the time you set. They can also ask for time from their own page.</span></li>
-<li><strong>Parents</strong><span>Their devices are never cut off. From their phone, at home, they create tickets, extend access or end it.</span></li>
-<li><strong>Newcomers</strong><span>An unknown device stays cut off until a parent sorts it. So changing a phone's Wi-Fi address is not a way around it.</span></li>
-<li><strong>The home network</strong><span>It keeps working without the internet: the printer or a file server can still be reached.</span></li>
+<li><strong>Always open</strong><span>Your own devices, the television, the printer: the ones you trust are never cut off.</span></li>
+<li><strong>Open on request</strong><span>The tablet, the console, a child's phone: no internet by default, only for the time you grant.</span></li>
+<li><strong>Unknown, so cut off</strong><span>A new device has no internet until you have sorted it. So changing a phone's Wi-Fi address is not enough to get around it.</span></li>
+<li><strong>Cut off from the internet, not from home</strong><span>A device that is cut off keeps the local network: it can still print, or play films from a server at home.</span></li>
+</ul></div></section>
+
+<section class="pale"><div class="large"><h2>Three ways to open</h2>
+<ul class="regles">
+<li><strong>You open it</strong><span>From your phone, at home: 15 minutes, an hour, or any time you choose. You can extend it or end it early.</span></li>
+<li><strong>You hand out a ticket</strong><span>A six-digit code or a QR code that works once. The time starts when it is used, not when you give it.</span></li>
+<li><strong>Someone asks you</strong><span>From a device that is cut off, a child asks for a few minutes and says why. You accept, change the time or refuse.</span></li>
 </ul></div></section>
 
 <section><div class="large objet"><figure><img src="../boitier.jpg" width="1000" height="985" loading="lazy" alt="A small black case with a clear lid marked Vesper. The circuit board and its two USB-C ports are visible inside.">
@@ -29,6 +43,7 @@
 <div><h2>What Vesper does not do</h2><ul>
 <li>It cannot see 4G or 5G: a phone with a data plan keeps its internet.</li>
 <li>It does not filter websites. The internet is either open or closed.</li>
+<li>It has no timetable: it does not cut off “every evening at 9”. You are the one who grants time.</li>
 <li>It sends no notifications: a child who asks for time also has to tell you.</li>
 <li>It will not stop a very skilled teenager who copies the address of a parent's device.</li></ul></div></div></section>
 

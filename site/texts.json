@@ -14,8 +14,8 @@
   "pages": {
    "index.html": {
     "label": "Accueil",
-    "title": "Vesper : internet coupé par défaut pour les enfants",
-    "desc": "Un petit boîtier qui coupe internet sur les appareils des enfants et le rouvre avec un ticket, pour une durée choisie."
+    "title": "Vesper : internet ouvert ou coupé, appareil par appareil",
+    "desc": "Un petit boîtier qui décide avec ta FRITZ!Box quels appareils ont internet, et pour combien de temps."
    },
    "install.html": {
     "label": "Installer",
@@ -44,8 +44,8 @@
   "pages": {
    "index.html": {
     "label": "Home",
-    "title": "Vesper: internet off by default for children",
-    "desc": "A small box that cuts the internet on the children's devices and opens it again with a ticket, for as long as you choose."
+    "title": "Vesper: internet open or cut off, device by device",
+    "desc": "A small box that works with your FRITZ!Box to decide which devices have internet, and for how long."
    },
    "install.html": {
     "label": "Install",
@@ -74,8 +74,8 @@
   "pages": {
    "index.html": {
     "label": "Start",
-    "title": "Vesper: internet standaard uit voor kinderen",
-    "desc": "Een klein kastje dat internet afsluit op de apparaten van de kinderen en het met een ticket weer opent, zo lang als je wilt."
+    "title": "Vesper: internet open of dicht, per apparaat",
+    "desc": "Een klein kastje dat samen met je FRITZ!Box bepaalt welke apparaten internet hebben, en hoe lang."
    },
    "install.html": {
     "label": "Installeren",
@@ -104,8 +104,8 @@
   "pages": {
    "index.html": {
     "label": "Start",
-    "title": "Vesper: Internet für Kinder standardmäßig aus",
-    "desc": "Ein kleines Gerät, das das Internet auf den Geräten der Kinder sperrt und mit einem Ticket wieder öffnet, so lange du willst."
+    "title": "Vesper: Internet offen oder gesperrt, Gerät für Gerät",
+    "desc": "Ein kleines Gerät, das mit deiner FRITZ!Box bestimmt, welche Geräte Internet haben, und wie lange."
    },
    "install.html": {
     "label": "Installieren",

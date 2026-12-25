@@ -1,18 +1,32 @@
-<section class="soir" style="padding:0"><div class="large"><div class="texte">
-<h1>Internet gaat vanzelf uit. Een ticket zet het weer aan.</h1>
-<p>Vesper is een klein kastje dat je thuis aansluit. De apparaten van de kinderen hebben geen internet, behalve als je ze een ticket geeft: 15 minuten, een uur, wat je maar wilt.</p>
+<section class="soir"><div class="large"><div class="texte">
+<h1>Kies welke apparaten internet hebben, en hoe lang.</h1>
+<p>Vesper is een klein kastje dat je thuis aansluit. Samen met je FRITZ!Box opent of blokkeert het internet per apparaat. Is de tijd om, dan sluit het vanzelf af.</p>
 <p><a class="bouton" href="install.html">Vesper installeren</a></p></div>
-<div class="scene" id="scene"><!--scene: Een huis in de avond. Een van de ramen licht op als internet open is.--></div></div></section>
-<div class="billet"><div class="large"><p>Voorbeeldticket<br><span class="code" id="ticket">482 913</span></p>
-<form id="demo" data-wrong="Deze code klopt niet. Neem de zes cijfers van het ticket over." data-open="Internet is open op deze tablet, hier voor 10 seconden. In het echt zo lang als je zelf kiest." data-over="De tijd is om: internet is vanzelf uitgegaan. De code is gebruikt, er is een nieuwe nodig."><div><label for="code">Typ deze code op de tablet</label><input id="code" inputmode="numeric" maxlength="7" autocomplete="off"></div>
+<div class="tableau"><h2>Probeer het: jij beslist</h2>
+<ul class="appareils" id="appareils" data-always="altijd open" data-cut="afgesloten" data-left="nog">
+<li class="ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span class="nom">Telefoon van een ouder</span><span class="etat">altijd open</span><span class="gestes" role="group" aria-label="Telefoon van een ouder"></span></li>
+<li class="ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8"/></svg><span class="nom">Televisie</span><span class="etat">altijd open</span><span class="gestes" role="group" aria-label="Televisie"></span></li>
+<li class="" id="tablette"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></svg><span class="nom">Tablet</span><span class="etat">afgesloten</span><span class="gestes" role="group" aria-label="Tablet"><button type="button" data-min="15">15 min</button><button type="button" data-min="60">1 u</button><button type="button" class="fermer" hidden>Afsluiten</button></span></li>
+<li class=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5v.01M18 13.5v.01"/></svg><span class="nom">Spelconsole</span><span class="etat">afgesloten</span><span class="gestes" role="group" aria-label="Spelconsole"><button type="button" data-min="15">15 min</button><button type="button" data-min="60">1 u</button><button type="button" class="fermer" hidden>Afsluiten</button></span></li>
+<li class=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.1.9-1.1 1.7M12 16.8v.01"/></svg><span class="nom">Onbekend apparaat</span><span class="etat">afgesloten</span><span class="gestes" role="group" aria-label="Onbekend apparaat"><button type="button" class="confiance">Vertrouwen</button></span></li>
+</ul></div></div></section>
+<div class="billet"><div class="large"><p>Een code voor de tablet<br><span class="code" id="ticket">482 913</span></p>
+<form id="demo" data-wrong="Deze code klopt niet. Neem de zes cijfers over." data-ok="De tablet heeft 15 minuten internet. Deze code is gebruikt, hier is een nieuwe."><div><label for="code">Typ hem hier, zoals een kind dat doet</label><input id="code" inputmode="numeric" maxlength="7" autocomplete="off"></div>
 <button class="bouton" type="submit">Internet openen</button></form><p class="retour" id="retour" role="status"></p></div></div>
 
-<section><div class="large"><h2>Zo werkt het thuis</h2>
+<section><div class="large"><h2>Voor elk apparaat een eigen regel</h2>
 <ul class="regles">
-<li><strong>De kinderen</strong><span>Standaard geen internet. Ze typen een code of scannen een QR-code, en internet gaat op dat apparaat open voor de gekozen tijd. Ze kunnen ook zelf tijd vragen op hun eigen pagina.</span></li>
-<li><strong>De ouders</strong><span>Hun apparaten worden nooit afgesloten. Thuis maken ze met hun telefoon tickets, geven ze extra tijd of sluiten ze de toegang af.</span></li>
-<li><strong>Nieuwkomers</strong><span>Een onbekend apparaat blijft afgesloten tot een ouder het indeelt. Het wifi-adres van een telefoon veranderen helpt dus niet.</span></li>
-<li><strong>Het thuisnetwerk</strong><span>Dat blijft werken zonder internet: de printer of een bestandsserver blijft bereikbaar.</span></li>
+<li><strong>Altijd open</strong><span>Je eigen apparaten, de televisie, de printer: wat je vertrouwt, wordt nooit afgesloten.</span></li>
+<li><strong>Open op verzoek</strong><span>De tablet, de console, de telefoon van een kind: standaard geen internet, alleen zolang jij het toestaat.</span></li>
+<li><strong>Onbekend, dus afgesloten</strong><span>Een nieuw apparaat heeft geen internet tot jij het hebt ingedeeld. Het wifi-adres van een telefoon veranderen is dus niet genoeg om eronderuit te komen.</span></li>
+<li><strong>Geen internet, wel het thuisnetwerk</strong><span>Een afgesloten apparaat houdt het lokale netwerk: het kan nog printen of films afspelen van een server in huis.</span></li>
+</ul></div></section>
+
+<section class="pale"><div class="large"><h2>Drie manieren om te openen</h2>
+<ul class="regles">
+<li><strong>Jij opent</strong><span>Thuis, vanaf je telefoon: 15 minuten, een uur of een andere duur. Je kunt verlengen of eerder afsluiten.</span></li>
+<li><strong>Je geeft een ticket</strong><span>Een code van zes cijfers of een QR-code die één keer werkt. De tijd begint bij gebruik, niet als je hem geeft.</span></li>
+<li><strong>Iemand vraagt het</strong><span>Vanaf een afgesloten apparaat vraagt een kind een paar minuten en vertelt waarom. Je accepteert, past de duur aan of weigert.</span></li>
 </ul></div></section>
 
 <section><div class="large objet"><figure><img src="../boitier.jpg" width="1000" height="985" loading="lazy" alt="Een klein zwart kastje met een doorzichtig deksel waarop Vesper staat. Binnenin zie je de printplaat en de twee USB-C-poorten.">
@@ -29,6 +43,7 @@
 <div><h2>Wat Vesper niet doet</h2><ul>
 <li>Het ziet geen 4G of 5G: een telefoon met een databundel houdt internet.</li>
 <li>Het filtert geen websites. Internet is open of dicht.</li>
+<li>Het heeft geen tijdschema: het sluit niet “elke avond om 21 uur” af. Jij geeft tijd.</li>
 <li>Het stuurt geen meldingen: een kind dat tijd vraagt, moet het je ook zelf zeggen.</li>
 <li>Het houdt geen heel handige tiener tegen die het adres van een apparaat van een ouder kopieert.</li></ul></div></div></section>
 
