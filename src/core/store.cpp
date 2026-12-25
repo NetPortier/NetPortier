@@ -580,7 +580,7 @@ bool Store::checkPassword(const std::string& pw) {
 
 static std::string sign(const std::string& key, const std::string& exp) {
   uint8_t h[32];
-  hal::hmacSha256(key, "vesper-session:" + exp, h);
+  hal::hmacSha256(key, "netportier-session:" + exp, h);
   return hexStr(h, 32);
 }
 

@@ -17,7 +17,7 @@ import fake_box  # noqa: E402
 import qr_reference as qr  # noqa: E402 - encodeur Python, comme référence
 from fake_box import BOX  # noqa: E402
 
-HOST = os.environ.get("VESPER_HOST") or os.path.join(HERE, "build", "vesper_host")
+HOST = os.environ.get("NETPORTIER_HOST") or os.path.join(HERE, "build", "netportier_host")
 PORT = 18080
 KID, KID2, DAD, NEW, SRV = ("AA:BB:CC:DD:EE:01", "AA:BB:CC:DD:EE:02", "DC:00:00:00:00:30", "3E:00:00:00:00:09",
                             "00:11:22:33:44:55")
@@ -36,7 +36,7 @@ class Base(unittest.TestCase):
         BOX.reset()
         BOX.hosts = [dict(mac=m, ip=IP[m], name=n, active=True) for m, n in
                      [(KID, "iPad <b>Léa</b> & co"), (KID2, "PC-2"), (DAD, "macbook"), (NEW, "inconnu-1"), (SRV, "pihole3")]]
-        BOX.hosts += [dict(mac="24:A1:60:00:00:01", ip="192.168.178.60", name="vesper", active=True),
+        BOX.hosts += [dict(mac="24:A1:60:00:00:01", ip="192.168.178.60", name="netportier", active=True),
                       dict(mac="02:00:00:00:00:01", ip="127.0.0.1", name="fritz.box", active=True)]
         self.tmp = tempfile.TemporaryDirectory()
         self.dir = self.tmp.name
@@ -49,7 +49,7 @@ class Base(unittest.TestCase):
 
     def write_config(self):
         cfg = dict(children=[KID, KID2], trusted=[DAD], protected_ips=[IP[SRV]], labels={KID: "Léa"},
-                   esp=dict(ssid="maison", wifi_pass="x" * 8, wifi_ok=True, hostname="vesper",
+                   esp=dict(ssid="maison", wifi_pass="x" * 8, wifi_ok=True, hostname="netportier",
                             tz="CET-1CEST,M3.5.0,M10.5.0/3", box_host="127.0.0.1", box_user=fake_box.USER,
                             box_pass=fake_box.PASSWORD, armed=self.armed, session_key="k" * 64, pw_salt="", pw_hash=""))
         import hashlib
@@ -67,7 +67,7 @@ class Base(unittest.TestCase):
             if self.proc.poll() is not None:
                 break  # port déjà pris : ne pas parler au serveur d'un autre
             try:
-                self.get("/static/vesper.js")
+                self.get("/static/portier.js")
                 return
             except OSError:
                 time.sleep(0.02)
@@ -98,7 +98,7 @@ class Base(unittest.TestCase):
 
     def req(self, method, path, data=None, mac=KID, tls=False, cookie="", ip=None):
         c = http.client.HTTPConnection("127.0.0.1", PORT, timeout=20)
-        h = {"X-Test-IP": ip or IP[mac], "Host": "vesper.local"}
+        h = {"X-Test-IP": ip or IP[mac], "Host": "netportier.local"}
         if tls:
             h["X-Test-TLS"] = "1"
         if cookie:
@@ -421,14 +421,14 @@ class Parent(Base):
             self.assertIn(flag, good)
         exp, sig = self.cookie.split("=")[1].split(".")
         for bad in (f"{int(exp) + 9}.{sig}", f"{exp}.", ".", exp):
-            self.assertIn("Mot de", self.get("/parent", tls=True, cookie="vesper_parent=" + bad).text)
+            self.assertIn("Mot de", self.get("/parent", tls=True, cookie="netportier_parent=" + bad).text)
         self.assertIn("Nouveau ticket", self.pget().text)
         self.clock(31 * 86400)
         self.assertNotIn("Nouveau ticket", self.pget().text)
 
     def test_clear_http_is_sent_to_https(self):
         r = self.req("POST", "/parent/login", {"password": PW})
-        self.assertEqual(r.loc, "https://vesper.local/parent")
+        self.assertEqual(r.loc, "https://netportier.local/parent")
         self.assertIsNone(r.getheader("Set-Cookie"))
 
     def test_password_attempts(self):
@@ -510,7 +510,7 @@ class Parent(Base):
 
     def test_settings(self):
         base = dict(ssid="maison", wifi_pass="", box_host="127.0.0.1", box_user=fake_box.USER, box_pass="",
-                    parent_pass="", hostname="vesper")
+                    parent_pass="", hostname="netportier")
         self.assertIn("Enregistré", self.ppost("/parent/reglages", **base).flash)
         self.assertNotIn("REBOOT", self.log())
         self.assertIn("8 caract", self.ppost("/parent/reglages", **{**base, "parent_pass": "court"}).flash)
@@ -537,23 +537,23 @@ class Setup(Base):
     def test_first_setup(self):
         self.stop()
         os.remove(self.dir + "/config.json")
-        self.start(VESPER_SETUP="1")
+        self.start(NETPORTIER_SETUP="1")
         self.assertIn("Premier réglage", self.get("/generate_204").text)
         form = dict(ssid="Chez nous", wifi_pass="motdepasse", box_host="192.168.178.1", box_user="u", box_pass="p",
-                    parent_pass=PW, hostname="VESPER")
+                    parent_pass=PW, hostname="NETPORTIER")
         self.assertIn("8 caract", self.req("POST", "/reglage", {**form, "parent_pass": ""}).text)
         self.assertIn("redémarre", self.req("POST", "/reglage", form).text)
         with open(self.dir + "/config.json") as f:
             raw = f.read()
         self.assertNotIn(PW, raw)
         esp = json.loads(raw)["esp"]
-        self.assertEqual((esp["ssid"], esp["hostname"], esp["armed"], esp["wifi_ok"]), ("Chez nous", "vesper", False, False))
+        self.assertEqual((esp["ssid"], esp["hostname"], esp["armed"], esp["wifi_ok"]), ("Chez nous", "netportier", False, False))
         self.assertIn("REBOOT", self.log())
 
 
 class Qr(unittest.TestCase):
     def test_same_as_python(self):
-        for text in ("a", "http://192.168.178.60/t/" + "Ab-_" * 5 + "xy", "http://vesper.example.org/t/" + "Z9" * 11,
+        for text in ("a", "http://192.168.178.60/t/" + "Ab-_" * 5 + "xy", "http://netportier.example.org/t/" + "Z9" * 11,
                      "é" * 40, "x" * 120, "y" * 180, "z" * 213):
             out = subprocess.run([HOST, "--qr", text], capture_output=True, text=True).stdout.split()
             self.assertEqual(out, ["".join("01"[b] for b in row) for row in qr.encode(text)], text)

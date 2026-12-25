@@ -1,16 +1,16 @@
-"""Encodeur QR code minimal (stdlib uniquement) — pour les tickets Vesper.
+"""Encodeur QR code minimal (stdlib uniquement) — pour les tickets NetPortier.
 
-Couvre juste ce dont Vesper a besoin : une URL courte, encodée en mode
+Couvre juste ce dont NetPortier a besoin : une URL courte, encodée en mode
 « octets », niveau de correction M (~15 % de modules récupérables), versions
 1 à 10 (jusqu'à 213 octets). Sortie en SVG (page parent) ou en texte
-Unicode (terminal, `vesper ticket`).
+Unicode (terminal).
 
 L'algorithme suit la norme ISO/IEC 18004 dans la formulation de Project
 Nayuki (qrcodegen, MIT) : placement des motifs fixes, Reed-Solomon sur
 GF(256), entrelacement des blocs, choix du masque par pénalité.
 
 Usage :
-    m = encode("http://vesper/t/abc")   # liste de listes de booléens
+    m = encode("http://netportier/t/abc")   # liste de listes de booléens
     svg(m)                             # chaîne <svg>…</svg>
     text(m)                            # rendu terminal (demi-blocs)
 """
@@ -352,4 +352,4 @@ def text(matrix, border=2):
 if __name__ == "__main__":  # test manuel : python3 qr.py "texte"
     import sys
 
-    print(text(encode(sys.argv[1] if len(sys.argv) > 1 else "http://vesper/")))
+    print(text(encode(sys.argv[1] if len(sys.argv) > 1 else "http://netportier/")))

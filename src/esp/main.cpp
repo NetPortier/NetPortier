@@ -1,6 +1,6 @@
-// Vesper sur ESP32 : internet coupé par défaut, ouvert par ticket.
+// NetPortier sur ESP32 : internet coupé par défaut, ouvert par ticket.
 //
-// Démarrage : sans réglages, la carte ouvre son propre Wi-Fi « Vesper-XXXX »
+// Démarrage : sans réglages, la carte ouvre son propre Wi-Fi « NetPortier-XXXX »
 // (mot de passe sur le port série) avec une page de premier réglage. Avec,
 // elle rejoint la maison, sert les pages et réconcilie la box chaque minute.
 #include <Arduino.h>
@@ -26,7 +26,7 @@ static void startSetup() {
   setupMode = true;
   WiFi.mode(WIFI_AP);  // radio allumée avant de tirer au sort le mot de passe
   Preferences p;
-  p.begin("vesper", false);
+  p.begin("netportier", false);
   String pass = p.getString("ap", "");
   if (pass.length() != 10) {
     pass = "";
@@ -35,17 +35,17 @@ static void startSetup() {
   }
   p.end();
   char ssid[16];
-  snprintf(ssid, sizeof ssid, "Vesper-%04X", (unsigned)(hal::selfMac() & 0xFFFF));
+  snprintf(ssid, sizeof ssid, "NetPortier-%04X", (unsigned)(hal::selfMac() & 0xFFFF));
   WiFi.softAP(ssid, pass);
   dns.start(53, "*", WiFi.softAPIP());
   startHttp(true);
-  setupText = std::string("\r\n=== Vesper : premier réglage ===\r\nWi-Fi        : ") + ssid + "\r\nMot de passe : " +
+  setupText = std::string("\r\n=== NetPortier : premier réglage ===\r\nWi-Fi        : ") + ssid + "\r\nMot de passe : " +
               pass.c_str() + "\r\nPage         : http://" + WiFi.softAPIP().toString().c_str() + "/\r\n";
 }
 
 static bool wantsSetup() {  // demandé par le bouton BOOT avant ce redémarrage
   Preferences p;
-  p.begin("vesper", false);
+  p.begin("netportier", false);
   bool v = p.getBool("setup", false);
   if (v) p.remove("setup");
   p.end();
@@ -60,7 +60,7 @@ static void watchButton() {
     since = millis() | 1;
   } else if (millis() - since > 5000) {
     Preferences p;
-    p.begin("vesper", false);
+    p.begin("netportier", false);
     p.putBool("setup", true);
     p.end();
     say("Bouton BOOT : retour au réglage.\r\n");
@@ -87,7 +87,7 @@ void setup() {
 #endif
   pinMode(BOOT_PIN, INPUT_PULLUP);
   delay(300);
-  if (!LittleFS.begin(true, "/littlefs", 8, "vesper")) {
+  if (!LittleFS.begin(true, "/littlefs", 8, "netportier")) {
     say("[ECHEC] mémoire flash inutilisable : arrêt.\r\n");
     while (true) delay(1000);
   }
@@ -105,7 +105,7 @@ void setup() {
   WiFi.setSleep(false);
   WiFi.setAutoReconnect(true);
   WiFi.begin(store.cfg.ssid.c_str(), store.cfg.wifiPass.c_str());
-  // La box d'abord : elle répond même si un autre Vesper coupe cette carte.
+  // La box d'abord : elle répond même si un autre boîtier coupe cette carte.
   configTzTime(tz.c_str(), ntp.c_str(), "pool.ntp.org", "time.cloudflare.com");
   engine::begin();
 }
@@ -142,7 +142,7 @@ void loop() {
     if (!store.cfg.wifiOk && down > 60) {
       say("Wi-Fi injoignable avec ces réglages.\r\n");
       Preferences p;
-      p.begin("vesper", false);
+      p.begin("netportier", false);
       p.putBool("setup", true);
       p.end();
       ESP.restart();

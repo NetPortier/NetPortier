@@ -55,6 +55,7 @@ a{color:#1c559f;text-underline-offset:.18em}
 section{padding-block:clamp(2.6rem,7vw,5rem)}
 .pale{background:var(--brume)}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 3.5rem}
+.film{padding-bottom:0}.film video{display:block;width:100%;height:auto;border-radius:10px;background:var(--nuit);margin-top:1.6rem}
 .regles{margin:0;padding:0;list-style:none;max-width:none}
 .regles li{display:grid;grid-template-columns:minmax(9rem,15rem) 1fr;gap:.2rem 2rem;padding:1.1rem 0;margin:0;border-top:1px solid var(--trait)}
 .regles strong{font:700 1.2rem/1.3 Bricolage,sans-serif}.regles span{max-width:58ch}

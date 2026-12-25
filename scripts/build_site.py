@@ -22,7 +22,7 @@ HEAD = """<!doctype html>
 <title>{title}</title><meta name="description" content="{desc}">
 {alternates}
 <link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css"></head><body>
-<header class="barre"><div class="large"><a class="marque" href="index.html">Vesper</a><nav aria-label="{pages}">
+<header class="barre"><div class="large"><a class="marque" href="index.html">NetPortier</a><nav aria-label="{pages}">
 {nav}</nav><nav class="langues" aria-label="{language}">
 {langs}</nav></div></header>
 <div class="essai"><div class="large"><p>{trial}</p></div></div>
@@ -35,7 +35,7 @@ FOOT = """</main><footer><div class="large"><p>{free}</p><p><a href="{repo}">{so
 # Page d'entrée : la langue du navigateur, sinon un choix.
 ENTRY = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vesper</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<title>NetPortier</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
 <script>
 (navigator.languages || [navigator.language]).some(function (l) {{
   l = l.slice(0, 2).toLowerCase();
@@ -43,7 +43,7 @@ ENTRY = """<!doctype html>
   location.replace(l + '/index.html');
   return true;
 }});
-</script></head><body><main class="tete entree"><div class="large"><h1>Vesper</h1><ul>
+</script></head><body><main class="tete entree"><div class="large"><h1>NetPortier</h1><ul>
 {links}
 </ul></div></main></body></html>
 """
@@ -65,7 +65,7 @@ def main():
     args = [a for a in sys.argv[1:] if a != "--strict"]
     strict = "--strict" in sys.argv
     out = os.path.abspath(args[0] if args else os.path.join(ROOT, "_site"))
-    marker = os.path.join(out, ".vesper-site")
+    marker = os.path.join(out, ".netportier-site")
     if os.path.exists(out):
         if not os.path.exists(marker):
             sys.exit(f"{out} existe et n'a pas été créé par ce script : je n'y touche pas.")
@@ -123,7 +123,7 @@ def main():
     os.makedirs(os.path.join(out, "firmware"), exist_ok=True)
     with open(os.path.join(out, "firmware", "manifest.json"), "w") as f:
         # Demander avant d'effacer : une mise à jour garde les réglages.
-        json.dump({"name": "Vesper", "version": version, "new_install_prompt_erase": True,
+        json.dump({"name": "NetPortier", "version": version, "new_install_prompt_erase": True,
                    "new_install_improv_wait_time": 0, "builds": builds}, f, indent=1)
     print(f"Site : {out}")
 

@@ -1,40 +1,40 @@
-<div class="tete"><div class="large"><h1>Installer Vesper</h1><p>Six étapes, dans l'ordre. Rien n'est coupé avant la dernière.</p></div></div>
+<div class="tete"><div class="large"><h1>Installer NetPortier</h1><p>Six étapes, dans l'ordre. Rien n'est coupé avant la dernière.</p></div></div>
 <section><div class="large"><ol class="etapes">
 <li><div><h2>Préparer la FRITZ!Box</h2>
-<p>Vesper a besoin d'un compte sur ta box. Mieux vaut lui en créer un rien que pour lui.</p>
+<p>NetPortier a besoin d'un compte sur ta box. Mieux vaut lui en créer un rien que pour lui.</p>
 <ol><li>Sur un ordinateur de la maison, ouvre <strong>http://fritz.box</strong> et connecte-toi.</li>
-<li>Dans <strong>Système</strong>, puis <strong>Utilisateurs de la FRITZ!Box</strong>, ajoute un utilisateur nommé <strong>vesper</strong>, avec un mot de passe que tu notes.</li>
+<li>Dans <strong>Système</strong>, puis <strong>Utilisateurs de la FRITZ!Box</strong>, ajoute un utilisateur nommé <strong>netportier</strong>, avec un mot de passe que tu notes.</li>
 <li>Donne-lui le droit <strong>Paramètres de la FRITZ!Box</strong>, et rien d'autre. Refuse l'accès depuis internet.</li>
 <li>Dans <strong>Réseau domestique</strong>, puis les <strong>paramètres réseau</strong>, vérifie que l'accès des applications est autorisé.</li></ol>
 <div class="note"><p>Les noms des menus changent un peu selon la version de la box. Si l'un manque, active l'affichage avancé dans le menu de la box.</p></div></div></li>
 
-<li><div><h2>Mettre Vesper sur la carte</h2>
-<p>Vesper s'installe sur les cartes <strong>ESP32</strong> et <strong>ESP32-S3</strong>, pas sur les autres modèles (C3, C6, S2…).</p>
+<li><div><h2>Mettre NetPortier sur la carte</h2>
+<p>NetPortier s'installe sur les cartes <strong>ESP32</strong> et <strong>ESP32-S3</strong>, pas sur les autres modèles (C3, C6, S2…).</p>
 <p>Branche la carte à l'ordinateur avec le câble USB, puis clique sur le bouton.</p>
 <esp-web-install-button manifest="../firmware/manifest.json"><button class="bouton" slot="activate">Installer sur ma carte</button>
 <p class="note garde" slot="unsupported">Ce navigateur ne sait pas installer. Ouvre cette page dans Chrome ou Edge, sur un ordinateur.</p>
 <p class="note garde" slot="not-allowed">L'installation demande une page sécurisée : ouvre ce site avec une adresse en https.</p></esp-web-install-button>
 <ol><li>Le navigateur montre une liste. Choisis la ligne qui parle de <strong>USB</strong>, <strong>CP210x</strong> ou <strong>CH340</strong>.</li>
-<li>Choisis <strong>Install Vesper</strong>. Pour une première installation, coche la case d'effacement (<strong>Erase device</strong>).</li>
+<li>Choisis <strong>Install NetPortier</strong>. Pour une première installation, coche la case d'effacement (<strong>Erase device</strong>).</li>
 <li>Attends la fin sans débrancher.</li></ol>
 <div class="note"><p>La fenêtre d'installation est en anglais : c'est un outil libre fait par d'autres.</p></div></div></li>
 
 <li><div><h2>Lire le mot de passe de la carte</h2>
 <p>La carte crée son propre Wi-Fi, le temps du réglage. Dans la même fenêtre, ouvre <strong>Logs &amp; Console</strong>. Ce message apparaît toutes les dix secondes :</p>
-<div class="ecran">=== Vesper : premier réglage ===<br>Wi-Fi&nbsp;: Vesper-1A2B<br>Mot de passe&nbsp;: 0123456789<br>Page&nbsp;: http://192.168.4.1/</div>
+<div class="ecran">=== NetPortier : premier réglage ===<br>Wi-Fi&nbsp;: NetPortier-1A2B<br>Mot de passe&nbsp;: 0123456789<br>Page&nbsp;: http://192.168.4.1/</div>
 <p>Note le nom et le mot de passe : les tiens seront différents.</p></div></li>
 
 <li><div><h2>Régler la carte</h2>
-<ol><li>Sur ton téléphone, rejoins le Wi-Fi <strong>Vesper-…</strong> avec ce mot de passe. S'il te dit qu'il n'y a pas internet, reste connecté.</li>
+<ol><li>Sur ton téléphone, rejoins le Wi-Fi <strong>NetPortier-…</strong> avec ce mot de passe. S'il te dit qu'il n'y a pas internet, reste connecté.</li>
 <li>Ouvre <strong>http://192.168.4.1</strong>.</li>
 <li>Remplis la page : le Wi-Fi de la maison, le compte de l'étape 1, et un mot de passe pour les parents.</li>
 <li>Enregistre. La carte redémarre et rejoint ta maison. Remets ton téléphone sur ton Wi-Fi habituel.</li></ol>
 <div class="note"><p>La carte ne connaît que le Wi-Fi en 2,4 GHz. Presque toutes les box l'offrent, sous le même nom que le 5 GHz.</p></div></div></li>
 
 <li><div><h2>Ranger les appareils</h2>
-<p>Ouvre <strong>http://vesper.local/parent</strong> sur ton téléphone.</p>
+<p>Ouvre <strong>http://netportier.local/parent</strong> sur ton téléphone.</p>
 <div class="note garde"><p><strong>Une alerte de sécurité s'affiche, c'est normal.</strong> La carte fabrique elle-même sa protection, que ton téléphone ne connaît pas encore. Chez toi et à cette adresse, choisis « Paramètres avancés », puis « Continuer ». Ne le fais jamais sur un autre site.</p></div>
-<ol><li>Range d'abord chaque appareil des enfants avec le bouton <strong>Enfant</strong>. Pour savoir lequel est lequel, ouvre <strong>http://vesper.local</strong> dessus et touche <strong>Identifie-moi</strong>.</li>
+<ol><li>Range d'abord chaque appareil des enfants avec le bouton <strong>Enfant</strong>. Pour savoir lequel est lequel, ouvre <strong>http://netportier.local</strong> dessus et touche <strong>Identifie-moi</strong>.</li>
 <li>Allume les autres appareils de la maison : téléphones, télé, imprimante, chauffage, alarme.</li>
 <li>Touche <strong>Confiance aux inconnus en ligne</strong> pour les ranger tous d'un coup.</li></ol></div></li>
 

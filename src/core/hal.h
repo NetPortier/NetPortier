@@ -1,4 +1,4 @@
-// Ce que le cœur de Vesper attend de la machine. Deux réalisations :
+// Ce que le cœur de NetPortier attend de la machine. Deux réalisations :
 // src/esp/ (la carte) et test/host_main.cpp (essais sur un ordinateur).
 #pragma once
 #include <cstddef>

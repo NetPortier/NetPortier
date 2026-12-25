@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+<!-- Une barrière levée, son feu allumé : internet passe. -->
+<rect width="180" height="180" fill="#17305c"/>
+<path d="M22 146h136" stroke="#345e9d" stroke-width="14" stroke-linecap="round"/>
+<g transform="rotate(-48 54 100)"><rect x="42" y="88" width="122" height="24" rx="5" fill="#fff"/><path d="M72 88h20v24H72zM112 88h20v24h-20z" fill="#e2574c"/></g>
+<rect x="38" y="76" width="32" height="70" rx="7" fill="#fff"/>
+<circle cx="54" cy="60" r="16" fill="#ffb03b"/>
+<circle cx="112" cy="124" r="10" fill="#ffb03b"/><circle cx="144" cy="124" r="10" fill="#ffb03b"/>
+</svg>

@@ -12,7 +12,7 @@ except NameError:
 
 FILES = [
     ("STYLE_CSS", "style.css"),
-    ("VESPER_JS", "vesper.js"),
+    ("PORTIER_JS", "portier.js"),
     ("LOGO_JPG", "logo.jpg"),
     ("ICON_PNG", "icon-180.png"),
 ]

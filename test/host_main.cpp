@@ -1,8 +1,8 @@
-// Fait tourner le cœur de Vesper sur un ordinateur, pour les essais.
+// Fait tourner le cœur de NetPortier sur un ordinateur, pour les essais.
 //
-//   vesper_host DOSSIER PORT       serveur ; l'en-tête X-Test-IP dit qui parle,
+//   netportier_host DOSSIER PORT       serveur ; l'en-tête X-Test-IP dit qui parle,
 //                                  X-Test-TLS simule HTTPS
-//   vesper_host --qr TEXTE         matrice du QR code (0 et 1)
+//   netportier_host --qr TEXTE         matrice du QR code (0 et 1)
 //
 // Dans DOSSIER : arp.txt (« ip mac » par ligne), clock (décalage de l'horloge
 // en secondes, ou « off » : heure inconnue).
@@ -127,7 +127,7 @@ static void client(int fd) {
   q.cookie = header("Cookie");
   q.tls = !header("X-Test-TLS").empty();
   parseIp(header("X-Test-IP"), q.ip);
-  Response r = getenv("VESPER_SETUP") ? handleSetup(q) : handleWeb(q);
+  Response r = getenv("NETPORTIER_SETUP") ? handleSetup(q) : handleWeb(q);
   std::string out = "HTTP/1.1 " + std::to_string(r.status) + " X\r\nConnection: close\r\nContent-Type: " + r.type + "\r\n";
   for (auto& h : r.headers) out += h.first + ": " + h.second + "\r\n";
   out += "Content-Length: " + std::to_string(r.raw ? r.rawLen : r.body.size()) + "\r\n\r\n";

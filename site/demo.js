@@ -45,6 +45,18 @@
     liste.querySelectorAll('li').forEach(function (li) { if (li.fin) montrer(li); });
   }, 500);
 
+  // L'animation ne tourne que lorsqu'on la voit, jamais si le visiteur a
+  // demandé moins de mouvement, et plus du tout s'il l'a arrêtée lui-même.
+  var film = document.getElementById('film'), auto = false;
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    film.addEventListener('pause', function () { if (!auto) vue.disconnect(); });
+    var vue = new IntersectionObserver(function (e) {
+      if (e[e.length - 1].isIntersecting) { auto = false; film.play().catch(function () {}); }
+      else if (!film.paused) { auto = true; film.pause(); }
+    }, { threshold: 0.4 });
+    vue.observe(film);
+  }
+
   nouveau();
   form.addEventListener('submit', function (e) {
     e.preventDefault();

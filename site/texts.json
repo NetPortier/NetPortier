@@ -4,8 +4,8 @@
   "common": {
    "pages": "Pages",
    "language": "Langue",
-   "trial": "<strong>Version d'essai.</strong> Vesper a été essayé avec une box simulée, pas encore sur une vraie carte. À installer si tu aimes essuyer les plâtres.",
-   "free": "Vesper est un logiciel libre et gratuit, sans compte, sans abonnement, sans publicité. Ce site ne contient aucun traceur.",
+   "trial": "<strong>Version d'essai.</strong> NetPortier a été essayé avec une box simulée, pas encore sur une vraie carte. À installer si tu aimes essuyer les plâtres.",
+   "free": "NetPortier est un logiciel libre et gratuit, sans compte, sans abonnement, sans publicité. Ce site ne contient aucun traceur.",
    "source": "Code source",
    "report": "signaler un problème",
    "licence": "licence GPL-3.0",
@@ -14,17 +14,17 @@
   "pages": {
    "index.html": {
     "label": "Accueil",
-    "title": "Vesper : internet ouvert ou coupé, appareil par appareil",
+    "title": "NetPortier : internet ouvert ou coupé, appareil par appareil",
     "desc": "Un petit boîtier qui décide avec ta FRITZ!Box quels appareils ont internet, et pour combien de temps."
    },
    "install.html": {
     "label": "Installer",
-    "title": "Installer Vesper, pas à pas",
-    "desc": "Installer Vesper sans rien connaître à l'informatique."
+    "title": "Installer NetPortier, pas à pas",
+    "desc": "Installer NetPortier sans rien connaître à l'informatique."
    },
    "help.html": {
     "label": "Aide",
-    "title": "Aide de Vesper",
+    "title": "Aide de NetPortier",
     "desc": "Au quotidien, en cas de problème, et ce qu'il faut savoir."
    }
   }
@@ -34,8 +34,8 @@
   "common": {
    "pages": "Pages",
    "language": "Language",
-   "trial": "<strong>Trial version.</strong> Vesper has been tested with a simulated router, not yet on a real board. Install it if you enjoy being an early tester. The board's own pages are only in French for now: this site quotes their buttons and translates them.",
-   "free": "Vesper is free, open source software, with no account, no subscription and no ads. This site contains no trackers.",
+   "trial": "<strong>Trial version.</strong> NetPortier has been tested with a simulated router, not yet on a real board. Install it if you enjoy being an early tester. The board's own pages are only in French for now: this site quotes their buttons and translates them.",
+   "free": "NetPortier is free, open source software, with no account, no subscription and no ads. This site contains no trackers.",
    "source": "Source code",
    "report": "report a problem",
    "licence": "GPL-3.0 licence",
@@ -44,17 +44,17 @@
   "pages": {
    "index.html": {
     "label": "Home",
-    "title": "Vesper: internet open or cut off, device by device",
+    "title": "NetPortier: internet open or cut off, device by device",
     "desc": "A small box that works with your FRITZ!Box to decide which devices have internet, and for how long."
    },
    "install.html": {
     "label": "Install",
-    "title": "Install Vesper, step by step",
-    "desc": "Install Vesper without knowing anything about computers."
+    "title": "Install NetPortier, step by step",
+    "desc": "Install NetPortier without knowing anything about computers."
    },
    "help.html": {
     "label": "Help",
-    "title": "Vesper help",
+    "title": "NetPortier help",
     "desc": "Day to day, when there is a problem, and what is good to know."
    }
   }
@@ -64,8 +64,8 @@
   "common": {
    "pages": "Pagina's",
    "language": "Taal",
-   "trial": "<strong>Proefversie.</strong> Vesper is getest met een gesimuleerde router, nog niet op een echt bord. Installeer het als je graag als eerste iets uitprobeert. De pagina's van het bord zelf zijn voorlopig alleen in het Frans: deze site noemt de knoppen en vertaalt ze.",
-   "free": "Vesper is vrije en gratis software, zonder account, abonnement of reclame. Deze site bevat geen trackers.",
+   "trial": "<strong>Proefversie.</strong> NetPortier is getest met een gesimuleerde router, nog niet op een echt bord. Installeer het als je graag als eerste iets uitprobeert. De pagina's van het bord zelf zijn voorlopig alleen in het Frans: deze site noemt de knoppen en vertaalt ze.",
+   "free": "NetPortier is vrije en gratis software, zonder account, abonnement of reclame. Deze site bevat geen trackers.",
    "source": "Broncode",
    "report": "een probleem melden",
    "licence": "GPL-3.0-licentie",
@@ -74,17 +74,17 @@
   "pages": {
    "index.html": {
     "label": "Start",
-    "title": "Vesper: internet open of dicht, per apparaat",
+    "title": "NetPortier: internet open of dicht, per apparaat",
     "desc": "Een klein kastje dat samen met je FRITZ!Box bepaalt welke apparaten internet hebben, en hoe lang."
    },
    "install.html": {
     "label": "Installeren",
-    "title": "Vesper installeren, stap voor stap",
-    "desc": "Vesper installeren zonder iets van computers te weten."
+    "title": "NetPortier installeren, stap voor stap",
+    "desc": "NetPortier installeren zonder iets van computers te weten."
    },
    "help.html": {
     "label": "Hulp",
-    "title": "Hulp bij Vesper",
+    "title": "Hulp bij NetPortier",
     "desc": "Voor elke dag, bij problemen, en wat goed is om te weten."
    }
   }
@@ -94,8 +94,8 @@
   "common": {
    "pages": "Seiten",
    "language": "Sprache",
-   "trial": "<strong>Testversion.</strong> Vesper wurde mit einem simulierten Router getestet, noch nicht auf einem echten Board. Installiere es, wenn du gern zu den Ersten gehörst. Die Seiten des Boards selbst gibt es vorerst nur auf Französisch: Diese Website nennt die Knöpfe und übersetzt sie.",
-   "free": "Vesper ist freie und kostenlose Software, ohne Konto, ohne Abo, ohne Werbung. Diese Website enthält keine Tracker.",
+   "trial": "<strong>Testversion.</strong> NetPortier wurde mit einem simulierten Router getestet, noch nicht auf einem echten Board. Installiere es, wenn du gern zu den Ersten gehörst. Die Seiten des Boards selbst gibt es vorerst nur auf Französisch: Diese Website nennt die Knöpfe und übersetzt sie.",
+   "free": "NetPortier ist freie und kostenlose Software, ohne Konto, ohne Abo, ohne Werbung. Diese Website enthält keine Tracker.",
    "source": "Quellcode",
    "report": "ein Problem melden",
    "licence": "Lizenz GPL-3.0",
@@ -104,17 +104,17 @@
   "pages": {
    "index.html": {
     "label": "Start",
-    "title": "Vesper: Internet offen oder gesperrt, Gerät für Gerät",
+    "title": "NetPortier: Internet offen oder gesperrt, Gerät für Gerät",
     "desc": "Ein kleines Gerät, das mit deiner FRITZ!Box bestimmt, welche Geräte Internet haben, und wie lange."
    },
    "install.html": {
     "label": "Installieren",
-    "title": "Vesper installieren, Schritt für Schritt",
-    "desc": "Vesper installieren, ohne sich mit Computern auszukennen."
+    "title": "NetPortier installieren, Schritt für Schritt",
+    "desc": "NetPortier installieren, ohne sich mit Computern auszukennen."
    },
    "help.html": {
     "label": "Hilfe",
-    "title": "Hilfe zu Vesper",
+    "title": "Hilfe zu NetPortier",
     "desc": "Für den Alltag, bei Problemen, und was gut zu wissen ist."
    }
   }

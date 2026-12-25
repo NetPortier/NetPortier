@@ -1,16 +1,16 @@
-# Vesper
+# NetPortier
 
 **Choisir quels appareils de la maison ont internet, et pour combien de
-temps.** Vesper est un petit boîtier ESP32 qui pilote une FRITZ!Box : chaque
+temps.** NetPortier est un petit boîtier ESP32 qui pilote une FRITZ!Box : chaque
 appareil est toujours ouvert, ou coupé et ouvert à la demande. Un parent ouvre
 depuis son téléphone ou donne un ticket (un code et un QR code) ; le temps
 écoulé, internet se recoupe tout seul. Un appareil inconnu est coupé d'office.
 Le réseau local, lui, reste accessible.
 
 **Pour l'installer, pas besoin de lire la suite** : le
-[site du projet](https://vesper-network.github.io/Vesper/) guide pas à pas,
+[site du projet](https://netportier.github.io/NetPortier/) guide pas à pas,
 depuis le navigateur, en français, anglais, néerlandais et allemand. La suite s'adresse aux personnes qui veulent
-modifier Vesper.
+modifier NetPortier.
 
 > **État : version d'essai.** Les règles, le client de la box et les pages sont
 > essayés contre une FRITZ!Box simulée. Le Wi-Fi, HTTPS, la reconnaissance des
@@ -49,7 +49,7 @@ python3 scripts/build_site.py              # site complet dans _site/
 
 | Dossier | Rôle |
 |---|---|
-| `src/core/` | tout Vesper, en C++ portable |
+| `src/core/` | tout NetPortier, en C++ portable |
 | `src/esp/` | Wi-Fi, HTTP et HTTPS, certificat, table ARP, premier réglage |
 | `assets/` | style, script et images des pages de la carte |
 | `site/` | site public, un dossier par langue ; `scripts/build_site.py` l'assemble et vérifie que les traductions ont la même structure |
@@ -59,13 +59,14 @@ python3 scripts/build_site.py              # site complet dans _site/
 
 - Les pages de la carte sont en français seulement ; le site en cite les boutons
   et les traduit.
-- La carte s'appelle `vesper` sur le réseau : en changer le nom dans les réglages
+- La carte s'appelle `netportier` sur le réseau : en changer le nom dans les réglages
   si une autre machine le porte déjà.
 - Pas de notification au parent. Certificat auto-signé, donc une alerte du
   navigateur ; un certificat reconnu se colle dans les réglages.
 - Mots de passe du Wi-Fi et de la box en clair dans la flash ; celui du parent
   est haché.
-- Un seul Vesper par box : deux se déferaient mutuellement.
+- Un seul NetPortier par box : deux se déferaient mutuellement. De même avec
+  Vesper, la version Python dont ce projet est issu.
 - Débrancher la carte fige l'état de la box, y compris un accès ouvert.
 - Une adresse MAC se copie ; la 4G et la 5G échappent à la box.
 
@@ -79,5 +80,5 @@ dans `site/vendor/`), polices Bricolage Grotesque et Atkinson Hyperlegible
 
 ## Licence
 
-Vesper est distribué sous [licence GPL-3.0](LICENSE). Les composants tiers
+NetPortier est distribué sous [licence GPL-3.0](LICENSE). Les composants tiers
 gardent la leur.

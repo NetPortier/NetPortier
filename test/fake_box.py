@@ -12,7 +12,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-USER, PASSWORD, REALM = "vesper", "p&ss \"<é>", "F!Box SOAP-Auth"
+USER, PASSWORD, REALM = "netportier", "p&ss \"<é>", "F!Box SOAP-Auth"
 
 
 class Box:

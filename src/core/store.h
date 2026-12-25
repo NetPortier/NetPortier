@@ -1,4 +1,4 @@
-// Config et état de Vesper : groupes, accès ouverts, tickets, demandes,
+// Config et état de NetPortier : groupes, accès ouverts, tickets, demandes,
 // temps cumulé. Aucune entrée-sortie réseau ici.
 //
 // Les heures sont en secondes Unix : un changement d'heure ne décale pas une
@@ -20,7 +20,7 @@ struct Link {
 };
 
 struct Config {
-  std::string ssid, wifiPass, hostname = "vesper";
+  std::string ssid, wifiPass, hostname = "netportier";
   bool wifiOk = false;  // déjà connecté une fois avec ces réglages
   std::string tz = "CET-1CEST,M3.5.0,M10.5.0/3";
   std::string boxHost = "192.168.178.1", boxUser, boxPass;

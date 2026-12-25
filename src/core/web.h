@@ -1,4 +1,4 @@
-// Pages web de Vesper, indépendantes du serveur qui les transporte.
+// Pages web de NetPortier, indépendantes du serveur qui les transporte.
 #pragma once
 #include <string>
 #include <utility>

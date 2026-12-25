@@ -1,7 +1,7 @@
 <section class="soir"><div class="large"><div class="texte">
 <h1>Choisis quels appareils ont internet, et pour combien de temps.</h1>
-<p>Vesper est un petit boîtier à brancher chez toi. Avec ta FRITZ!Box, il ouvre ou coupe internet appareil par appareil. Quand le temps est écoulé, il coupe tout seul.</p>
-<p><a class="bouton" href="install.html">Installer Vesper</a></p></div>
+<p>NetPortier est un petit boîtier à brancher chez toi. Avec ta FRITZ!Box, il ouvre ou coupe internet appareil par appareil. Quand le temps est écoulé, il coupe tout seul.</p>
+<p><a class="bouton" href="install.html">Installer NetPortier</a></p></div>
 <div class="tableau"><h2>Essaie : à toi de décider</h2>
 <ul class="appareils" id="appareils" data-always="toujours ouvert" data-cut="coupé" data-left="encore">
 <li class="ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span class="nom">Téléphone d'un parent</span><span class="etat">toujours ouvert</span><span class="gestes" role="group" aria-label="Téléphone d'un parent"></span></li>
@@ -13,6 +13,9 @@
 <div class="billet"><div class="large"><p>Un code pour la tablette<br><span class="code" id="ticket">482 913</span></p>
 <form id="demo" data-wrong="Ce code ne correspond pas. Recopie les six chiffres." data-ok="La tablette a internet pour 15 minutes. Ce code a servi, en voici un autre."><div><label for="code">Tape-le ici, comme le ferait un enfant</label><input id="code" inputmode="numeric" maxlength="7" autocomplete="off"></div>
 <button class="bouton" type="submit">Ouvrir internet</button></form><p class="retour" id="retour" role="status"></p></div></div>
+
+<section class="film"><div class="large"><h2>Un portier entre internet et tes appareils</h2><p>NetPortier se tient à côté de ta box et lui dit qui laisser passer. Le téléphone du parent passe toujours. La tablette passe avec un ticket, jusqu'à la fin du temps prévu. L'appareil inconnu attend.</p>
+<video id="film" src="../portier.mp4" poster="../portier.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Animation sans son. Internet arrive à la box sous forme de billes, puis suit trois voies fermées par des barrières. Celle du téléphone du parent reste levée. Celle de la tablette se lève quand un ticket arrive, puis se referme à la fin du temps. Celle de l'appareil inconnu reste baissée."></video></div></section>
 
 <section><div class="large"><h2>À chaque appareil sa règle</h2>
 <ul class="regles">
@@ -29,24 +32,24 @@
 <li><strong>On te demande</strong><span>Depuis un appareil coupé, l'enfant demande quelques minutes et dit pourquoi. Tu acceptes, tu changes la durée ou tu refuses.</span></li>
 </ul></div></section>
 
-<section><div class="large objet"><figure><img src="../boitier.jpg" width="1000" height="985" loading="lazy" alt="Un petit boîtier noir au couvercle transparent marqué Vesper. On voit à l'intérieur la carte électronique et ses deux prises USB-C.">
+<section><div class="large objet"><figure><img src="../boitier.jpg" width="1000" height="560" loading="lazy" alt="Une carte électronique ESP32-S3 dans un boîtier noir au couvercle transparent.">
 <figcaption>Illustration : une carte ESP32-S3 dans un boîtier imprimé en 3D.</figcaption></figure>
 <div><h2>À quoi ça ressemble, et combien ça coûte</h2><p>Une petite carte électronique, un câble USB, et c'est tout. Elle se pose près de la box et reste branchée.</p>
 <p><strong class="prix">Environ 10 à 20 €</strong> pour la carte, livraison comprise, selon le vendeur (prix relevés en décembre 2026).</p>
-<p>Vesper est gratuit, sans abonnement. Le câble et le chargeur, tu les as sans doute déjà. Le boîtier est facultatif : la carte marche aussi sans, et des modèles à imprimer en 3D se trouvent gratuitement en ligne.</p></div></div></section>
+<p>NetPortier est gratuit, sans abonnement. Le câble et le chargeur, tu les as sans doute déjà. Le boîtier est facultatif : la carte marche aussi sans, et des modèles à imprimer en 3D se trouvent gratuitement en ligne.</p></div></div></section>
 
 <section class="pale"><div class="large deux"><div><h2>Ce qu'il te faut</h2><ul>
-<li><strong>Une FRITZ!Box</strong> comme box internet. C'est elle qui coupe, Vesper lui dit quoi faire. Il ne marche avec aucune autre box.</li>
+<li><strong>Une FRITZ!Box</strong> comme box internet. C'est elle qui coupe, NetPortier lui dit quoi faire. Il ne marche avec aucune autre box.</li>
 <li><strong>Une carte ESP32</strong> avec 4 Mo de mémoire, vendue sous le nom « ESP32 DevKit ».</li>
 <li><strong>Un câble USB</strong> qui transporte les données, et un chargeur de téléphone pour l'alimenter ensuite.</li>
 <li><strong>Un ordinateur</strong> avec Chrome ou Edge, seulement pour l'installation.</li></ul></div>
-<div><h2>Ce que Vesper ne fait pas</h2><ul>
+<div><h2>Ce que NetPortier ne fait pas</h2><ul>
 <li>Il ne voit pas la 4G ni la 5G : un téléphone avec un forfait garde internet.</li>
 <li>Il ne filtre pas les sites. Internet est ouvert ou fermé.</li>
 <li>Il n'a pas d'horaires : il ne coupe pas « tous les soirs à 21 h ». C'est toi qui accordes du temps.</li>
 <li>Il n'envoie pas de notification : l'enfant qui demande du temps doit aussi te prévenir.</li>
 <li>Il n'arrête pas un adolescent très doué qui copie l'adresse d'un appareil de parent.</li></ul></div></div></section>
 
-<section><div class="large"><h2>Prêt à essayer ?</h2><p>L'installation se fait depuis ton navigateur, sans logiciel à télécharger. Au début, Vesper
-regarde sans rien couper : tu décides du moment où il commence.</p><p><a class="bouton" href="install.html">Installer Vesper</a></p></div></section>
+<section><div class="large"><h2>Prêt à essayer ?</h2><p>L'installation se fait depuis ton navigateur, sans logiciel à télécharger. Au début, NetPortier
+regarde sans rien couper : tu décides du moment où il commence.</p><p><a class="bouton" href="install.html">Installer NetPortier</a></p></div></section>
 <script src="../demo.js"></script>

@@ -1,7 +1,7 @@
 <section class="soir"><div class="large"><div class="texte">
 <h1>Kies welke apparaten internet hebben, en hoe lang.</h1>
-<p>Vesper is een klein kastje dat je thuis aansluit. Samen met je FRITZ!Box opent of blokkeert het internet per apparaat. Is de tijd om, dan sluit het vanzelf af.</p>
-<p><a class="bouton" href="install.html">Vesper installeren</a></p></div>
+<p>NetPortier is een klein kastje dat je thuis aansluit. Samen met je FRITZ!Box opent of blokkeert het internet per apparaat. Is de tijd om, dan sluit het vanzelf af.</p>
+<p><a class="bouton" href="install.html">NetPortier installeren</a></p></div>
 <div class="tableau"><h2>Probeer het: jij beslist</h2>
 <ul class="appareils" id="appareils" data-always="altijd open" data-cut="afgesloten" data-left="nog">
 <li class="ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span class="nom">Telefoon van een ouder</span><span class="etat">altijd open</span><span class="gestes" role="group" aria-label="Telefoon van een ouder"></span></li>
@@ -13,6 +13,9 @@
 <div class="billet"><div class="large"><p>Een code voor de tablet<br><span class="code" id="ticket">482 913</span></p>
 <form id="demo" data-wrong="Deze code klopt niet. Neem de zes cijfers over." data-ok="De tablet heeft 15 minuten internet. Deze code is gebruikt, hier is een nieuwe."><div><label for="code">Typ hem hier, zoals een kind dat doet</label><input id="code" inputmode="numeric" maxlength="7" autocomplete="off"></div>
 <button class="bouton" type="submit">Internet openen</button></form><p class="retour" id="retour" role="status"></p></div></div>
+
+<section class="film"><div class="large"><h2>Een portier tussen internet en je apparaten</h2><p>NetPortier staat naast je router en vertelt die wie erdoor mag. De telefoon van de ouder mag altijd door. De tablet mag door met een ticket, tot de tijd om is. Het onbekende apparaat wacht.</p>
+<video id="film" src="../portier.mp4" poster="../portier.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Animatie zonder geluid. Internet komt als balletjes bij de router aan en volgt dan drie banen met slagbomen. Die van de telefoon van de ouder blijft open. Die van de tablet gaat open als er een ticket komt en sluit als de tijd om is. Die van het onbekende apparaat blijft dicht."></video></div></section>
 
 <section><div class="large"><h2>Voor elk apparaat een eigen regel</h2>
 <ul class="regles">
@@ -29,24 +32,24 @@
 <li><strong>Iemand vraagt het</strong><span>Vanaf een afgesloten apparaat vraagt een kind een paar minuten en vertelt waarom. Je accepteert, past de duur aan of weigert.</span></li>
 </ul></div></section>
 
-<section><div class="large objet"><figure><img src="../boitier.jpg" width="1000" height="985" loading="lazy" alt="Een klein zwart kastje met een doorzichtig deksel waarop Vesper staat. Binnenin zie je de printplaat en de twee USB-C-poorten.">
+<section><div class="large objet"><figure><img src="../boitier.jpg" width="1000" height="560" loading="lazy" alt="Een ESP32-S3-printplaat in een zwart kastje met een doorzichtig deksel.">
 <figcaption>Illustratie: een ESP32-S3-bord in een 3D-geprint kastje.</figcaption></figure>
 <div><h2>Hoe het eruitziet en wat het kost</h2><p>Een kleine printplaat, een USB-kabel, en dat is alles. Je zet het bij de router en laat het aangesloten.</p>
 <p><strong class="prix">Ongeveer € 10 tot € 20</strong> voor het bord, inclusief verzending, afhankelijk van de verkoper (prijzen bekeken in december 2026).</p>
-<p>Vesper is gratis, zonder abonnement. De kabel en de lader heb je waarschijnlijk al. Het kastje is niet verplicht: het bord werkt ook zonder, en ontwerpen om zelf in 3D te printen staan gratis online.</p></div></div></section>
+<p>NetPortier is gratis, zonder abonnement. De kabel en de lader heb je waarschijnlijk al. Het kastje is niet verplicht: het bord werkt ook zonder, en ontwerpen om zelf in 3D te printen staan gratis online.</p></div></div></section>
 
 <section class="pale"><div class="large deux"><div><h2>Wat je nodig hebt</h2><ul>
-<li><strong>Een FRITZ!Box</strong> als internetrouter. Die sluit internet af, Vesper vertelt wat er moet gebeuren. Met een andere router werkt het niet.</li>
+<li><strong>Een FRITZ!Box</strong> als internetrouter. Die sluit internet af, NetPortier vertelt wat er moet gebeuren. Met een andere router werkt het niet.</li>
 <li><strong>Een ESP32-bord</strong> met 4 MB geheugen, te koop als “ESP32 DevKit”.</li>
 <li><strong>Een USB-kabel</strong> die ook gegevens doorgeeft, en een telefoonlader om het bord daarna te voeden.</li>
 <li><strong>Een computer</strong> met Chrome of Edge, alleen voor de installatie.</li></ul></div>
-<div><h2>Wat Vesper niet doet</h2><ul>
+<div><h2>Wat NetPortier niet doet</h2><ul>
 <li>Het ziet geen 4G of 5G: een telefoon met een databundel houdt internet.</li>
 <li>Het filtert geen websites. Internet is open of dicht.</li>
 <li>Het heeft geen tijdschema: het sluit niet “elke avond om 21 uur” af. Jij geeft tijd.</li>
 <li>Het stuurt geen meldingen: een kind dat tijd vraagt, moet het je ook zelf zeggen.</li>
 <li>Het houdt geen heel handige tiener tegen die het adres van een apparaat van een ouder kopieert.</li></ul></div></div></section>
 
-<section><div class="large"><h2>Klaar om het te proberen?</h2><p>Je installeert het vanuit je browser, zonder software te downloaden. In het begin kijkt Vesper alleen mee, zonder iets af te
-sluiten: jij bepaalt wanneer het begint.</p><p><a class="bouton" href="install.html">Vesper installeren</a></p></div></section>
+<section><div class="large"><h2>Klaar om het te proberen?</h2><p>Je installeert het vanuit je browser, zonder software te downloaden. In het begin kijkt NetPortier alleen mee, zonder iets af te
+sluiten: jij bepaalt wanneer het begint.</p><p><a class="bouton" href="install.html">NetPortier installeren</a></p></div></section>
 <script src="../demo.js"></script>

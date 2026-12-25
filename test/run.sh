@@ -16,5 +16,5 @@ for f in "$SRC"/core/*.cpp test/host_main.cpp; do
   clang++ -std=c++17 -g -O1 -Wall -Wextra -fsanitize="$SAN" -I"$AJ" -c "$f" -o "$B/$(basename "$f" .cpp).o" & pids="$pids $!"
 done
 for p in $pids; do wait "$p"; done
-clang++ -fsanitize="$SAN" "$B"/*.o $LIBS -o "$B/vesper_host"
-VESPER_HOST="$PWD/$B/vesper_host" python3 test/test_vesper.py "$@"
+clang++ -fsanitize="$SAN" "$B"/*.o $LIBS -o "$B/netportier_host"
+NETPORTIER_HOST="$PWD/$B/netportier_host" python3 test/test_netportier.py "$@"

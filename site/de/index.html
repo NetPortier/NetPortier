@@ -1,7 +1,7 @@
 <section class="soir"><div class="large"><div class="texte">
 <h1>Bestimme, welche Geräte Internet haben, und wie lange.</h1>
-<p>Vesper ist ein kleines Gerät, das du zu Hause anschließt. Zusammen mit deiner FRITZ!Box öffnet oder sperrt es das Internet für jedes Gerät einzeln. Ist die Zeit um, sperrt es von selbst.</p>
-<p><a class="bouton" href="install.html">Vesper installieren</a></p></div>
+<p>NetPortier ist ein kleines Gerät, das du zu Hause anschließt. Zusammen mit deiner FRITZ!Box öffnet oder sperrt es das Internet für jedes Gerät einzeln. Ist die Zeit um, sperrt es von selbst.</p>
+<p><a class="bouton" href="install.html">NetPortier installieren</a></p></div>
 <div class="tableau"><h2>Probier es aus: Du entscheidest</h2>
 <ul class="appareils" id="appareils" data-always="immer offen" data-cut="gesperrt" data-left="noch">
 <li class="ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span class="nom">Handy eines Elternteils</span><span class="etat">immer offen</span><span class="gestes" role="group" aria-label="Handy eines Elternteils"></span></li>
@@ -13,6 +13,9 @@
 <div class="billet"><div class="large"><p>Ein Code für das Tablet<br><span class="code" id="ticket">482 913</span></p>
 <form id="demo" data-wrong="Dieser Code stimmt nicht. Übertrage die sechs Ziffern." data-ok="Das Tablet hat 15 Minuten Internet. Der Code ist verbraucht, hier ist ein neuer."><div><label for="code">Gib ihn hier ein, wie ein Kind es täte</label><input id="code" inputmode="numeric" maxlength="7" autocomplete="off"></div>
 <button class="bouton" type="submit">Internet öffnen</button></form><p class="retour" id="retour" role="status"></p></div></div>
+
+<section class="film"><div class="large"><h2>Ein Portier zwischen Internet und deinen Geräten</h2><p>NetPortier steht neben deinem Router und sagt ihm, wen er durchlassen soll. Das Handy des Elternteils darf immer durch. Das Tablet darf mit einem Ticket durch, bis die Zeit um ist. Das unbekannte Gerät wartet.</p>
+<video id="film" src="../portier.mp4" poster="../portier.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Animation ohne Ton. Das Internet kommt als kleine Kugeln beim Router an und folgt dann drei Bahnen mit Schranken. Die Schranke für das Handy des Elternteils bleibt offen. Die für das Tablet öffnet sich, wenn ein Ticket kommt, und schließt sich, wenn die Zeit um ist. Die für das unbekannte Gerät bleibt unten."></video></div></section>
 
 <section><div class="large"><h2>Für jedes Gerät eine eigene Regel</h2>
 <ul class="regles">
@@ -29,24 +32,24 @@
 <li><strong>Du wirst gefragt</strong><span>Von einem gesperrten Gerät aus bittet ein Kind um ein paar Minuten und sagt, wofür. Du stimmst zu, änderst die Dauer oder lehnst ab.</span></li>
 </ul></div></section>
 
-<section><div class="large objet"><figure><img src="../boitier.jpg" width="1000" height="985" loading="lazy" alt="Ein kleines schwarzes Gehäuse mit durchsichtigem Deckel und der Aufschrift Vesper. Darin sind die Platine und ihre zwei USB-C-Anschlüsse zu sehen.">
+<section><div class="large objet"><figure><img src="../boitier.jpg" width="1000" height="560" loading="lazy" alt="Eine ESP32-S3-Platine in einem schwarzen Gehäuse mit durchsichtigem Deckel.">
 <figcaption>Illustration: ein ESP32-S3-Board in einem 3D-gedruckten Gehäuse.</figcaption></figure>
 <div><h2>Wie es aussieht und was es kostet</h2><p>Eine kleine Platine, ein USB-Kabel, mehr nicht. Sie liegt neben dem Router und bleibt angeschlossen.</p>
 <p><strong class="prix">Etwa 10 bis 20 €</strong> für das Board, inklusive Versand, je nach Händler (Preise vom Dezember 2026).</p>
-<p>Vesper ist kostenlos, ohne Abo. Kabel und Ladegerät hast du wahrscheinlich schon. Das Gehäuse ist kein Muss: Das Board läuft auch ohne, und Vorlagen für den 3D-Druck gibt es kostenlos im Netz.</p></div></div></section>
+<p>NetPortier ist kostenlos, ohne Abo. Kabel und Ladegerät hast du wahrscheinlich schon. Das Gehäuse ist kein Muss: Das Board läuft auch ohne, und Vorlagen für den 3D-Druck gibt es kostenlos im Netz.</p></div></div></section>
 
 <section class="pale"><div class="large deux"><div><h2>Was du brauchst</h2><ul>
-<li><strong>Eine FRITZ!Box</strong> als Internetrouter. Sie sperrt, Vesper sagt ihr, was zu tun ist. Mit anderen Routern funktioniert es nicht.</li>
+<li><strong>Eine FRITZ!Box</strong> als Internetrouter. Sie sperrt, NetPortier sagt ihr, was zu tun ist. Mit anderen Routern funktioniert es nicht.</li>
 <li><strong>Ein ESP32-Board</strong> mit 4 MB Speicher, als „ESP32 DevKit“ erhältlich.</li>
 <li><strong>Ein USB-Kabel</strong>, das auch Daten überträgt, und ein Handyladegerät für den späteren Betrieb.</li>
 <li><strong>Einen Computer</strong> mit Chrome oder Edge, nur für die Installation.</li></ul></div>
-<div><h2>Was Vesper nicht kann</h2><ul>
+<div><h2>Was NetPortier nicht kann</h2><ul>
 <li>4G und 5G sieht es nicht: Ein Handy mit Datentarif behält sein Internet.</li>
 <li>Es filtert keine Websites. Das Internet ist offen oder gesperrt.</li>
 <li>Es hat keinen Zeitplan: Es sperrt nicht „jeden Abend um 21 Uhr“. Die Zeit gibst immer du frei.</li>
 <li>Es verschickt keine Benachrichtigungen: Wer um Zeit bittet, muss dir auch Bescheid sagen.</li>
 <li>Sehr geschickte Jugendliche, die die Adresse eines Elterngeräts kopieren, hält es nicht auf.</li></ul></div></div></section>
 
-<section><div class="large"><h2>Bereit zum Ausprobieren?</h2><p>Du installierst Vesper direkt im Browser, ohne Software herunterzuladen. Am Anfang schaut es nur zu, ohne etwas zu
-sperren: Du entscheidest, wann es losgeht.</p><p><a class="bouton" href="install.html">Vesper installieren</a></p></div></section>
+<section><div class="large"><h2>Bereit zum Ausprobieren?</h2><p>Du installierst NetPortier direkt im Browser, ohne Software herunterzuladen. Am Anfang schaut es nur zu, ohne etwas zu
+sperren: Du entscheidest, wann es losgeht.</p><p><a class="bouton" href="install.html">NetPortier installieren</a></p></div></section>
 <script src="../demo.js"></script>

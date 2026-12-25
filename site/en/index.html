@@ -1,7 +1,7 @@
 <section class="soir"><div class="large"><div class="texte">
 <h1>Choose which devices have internet, and for how long.</h1>
-<p>Vesper is a small box you plug in at home. Together with your FRITZ!Box, it opens or cuts the internet device by device. When the time is up, it cuts off by itself.</p>
-<p><a class="bouton" href="install.html">Install Vesper</a></p></div>
+<p>NetPortier is a small box you plug in at home. Together with your FRITZ!Box, it opens or cuts the internet device by device. When the time is up, it cuts off by itself.</p>
+<p><a class="bouton" href="install.html">Install NetPortier</a></p></div>
 <div class="tableau"><h2>Try it: you decide</h2>
 <ul class="appareils" id="appareils" data-always="always open" data-cut="cut off" data-left="left:">
 <li class="ouvert"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span class="nom">A parent's phone</span><span class="etat">always open</span><span class="gestes" role="group" aria-label="A parent's phone"></span></li>
@@ -13,6 +13,9 @@
 <div class="billet"><div class="large"><p>A code for the tablet<br><span class="code" id="ticket">482 913</span></p>
 <form id="demo" data-wrong="That code doesn't match. Copy the six digits." data-ok="The tablet has internet for 15 minutes. That code has been used, here is another."><div><label for="code">Type it here, as a child would</label><input id="code" inputmode="numeric" maxlength="7" autocomplete="off"></div>
 <button class="bouton" type="submit">Open the internet</button></form><p class="retour" id="retour" role="status"></p></div></div>
+
+<section class="film"><div class="large"><h2>A doorkeeper between the internet and your devices</h2><p>NetPortier stands next to your router and tells it who to let through. The parent's phone always passes. The tablet passes with a ticket, until its time is up. The unknown device waits.</p>
+<video id="film" src="../portier.mp4" poster="../portier.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Animation without sound. The internet reaches the router as small balls, then follows three lanes closed by barriers. The one for the parent's phone stays up. The one for the tablet rises when a ticket arrives, then closes when the time is up. The one for the unknown device stays down."></video></div></section>
 
 <section><div class="large"><h2>A rule for each device</h2>
 <ul class="regles">
@@ -29,24 +32,24 @@
 <li><strong>Someone asks you</strong><span>From a device that is cut off, a child asks for a few minutes and says why. You accept, change the time or refuse.</span></li>
 </ul></div></section>
 
-<section><div class="large objet"><figure><img src="../boitier.jpg" width="1000" height="985" loading="lazy" alt="A small black case with a clear lid marked Vesper. The circuit board and its two USB-C ports are visible inside.">
+<section><div class="large objet"><figure><img src="../boitier.jpg" width="1000" height="560" loading="lazy" alt="An ESP32-S3 circuit board in a black case with a clear lid.">
 <figcaption>Illustration: an ESP32-S3 board in a 3D-printed case.</figcaption></figure>
 <div><h2>What it looks like, and what it costs</h2><p>A small circuit board, a USB cable, and that's it. It sits near the router and stays plugged in.</p>
 <p><strong class="prix">About €10 to €20</strong> for the board, delivery included, depending on the seller (prices checked in December 2026).</p>
-<p>Vesper is free, with no subscription. You probably already have the cable and the charger. The case is optional: the board works without one, and 3D-printable designs are available online for free.</p></div></div></section>
+<p>NetPortier is free, with no subscription. You probably already have the cable and the charger. The case is optional: the board works without one, and 3D-printable designs are available online for free.</p></div></div></section>
 
 <section class="pale"><div class="large deux"><div><h2>What you need</h2><ul>
-<li><strong>A FRITZ!Box</strong> as your internet router. It does the cutting, Vesper tells it what to do. It works with no other router.</li>
+<li><strong>A FRITZ!Box</strong> as your internet router. It does the cutting, NetPortier tells it what to do. It works with no other router.</li>
 <li><strong>An ESP32 board</strong> with 4 MB of memory, sold as “ESP32 DevKit”.</li>
 <li><strong>A USB cable</strong> that carries data, and a phone charger to power the board afterwards.</li>
 <li><strong>A computer</strong> with Chrome or Edge, for the installation only.</li></ul></div>
-<div><h2>What Vesper does not do</h2><ul>
+<div><h2>What NetPortier does not do</h2><ul>
 <li>It cannot see 4G or 5G: a phone with a data plan keeps its internet.</li>
 <li>It does not filter websites. The internet is either open or closed.</li>
 <li>It has no timetable: it does not cut off “every evening at 9”. You are the one who grants time.</li>
 <li>It sends no notifications: a child who asks for time also has to tell you.</li>
 <li>It will not stop a very skilled teenager who copies the address of a parent's device.</li></ul></div></div></section>
 
-<section><div class="large"><h2>Ready to try?</h2><p>You install it from your browser, with no software to download. At first, Vesper watches without cutting anything:
-you decide when it starts.</p><p><a class="bouton" href="install.html">Install Vesper</a></p></div></section>
+<section><div class="large"><h2>Ready to try?</h2><p>You install it from your browser, with no software to download. At first, NetPortier watches without cutting anything:
+you decide when it starts.</p><p><a class="bouton" href="install.html">Install NetPortier</a></p></div></section>
 <script src="../demo.js"></script>

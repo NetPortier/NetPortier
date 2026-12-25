@@ -11,7 +11,7 @@
 namespace {
 
 using Form = std::map<std::string, std::string>;
-const char* COOKIE = "vesper_parent";
+const char* COOKIE = "netportier_parent";
 const int TICKET_DURATIONS[] = {1, 5, 10, 15, 30, 60, 90, 120, 180};
 
 std::string get(const Form& f, const char* k) {
@@ -51,15 +51,15 @@ Response page(const Buf& body, const Request& q, const char* subtitle, const std
   r.body << "<!doctype html>\n<html lang=\"fr\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             "<meta name=\"robots\" content=\"noindex\"><link rel=\"apple-touch-icon\" href=\"/static/icon-180.png\">"
-            "<meta name=\"apple-mobile-web-app-title\" content=\"Vesper\"><meta name=\"theme-color\" content=\"#1b2a4a\">"
-            "<title>Vesper</title><link rel=\"stylesheet\" href=\"/static/style.css\"></head><body><header>"
-            "<img src=\"/static/logo.jpg\" alt=\"\"><h1>Vesper</h1><p>"
+            "<meta name=\"apple-mobile-web-app-title\" content=\"NetPortier\"><meta name=\"theme-color\" content=\"#1b2a4a\">"
+            "<title>NetPortier</title><link rel=\"stylesheet\" href=\"/static/style.css\"></head><body><header>"
+            "<img src=\"/static/logo.jpg\" alt=\"\"><h1>NetPortier</h1><p>"
          << subtitle << "</p></header><div class=\"wrap\">";
   if (qs.count("m"))
     r.body << "<div class=\"flash " << (qs["m"] == "ok" ? "ok" : "ko") << "\">" << esc(utf8Cut(get(qs, "t"), 300)) << "</div>";
   for (auto& p : body.parts) r.body << p;
-  r.body << "</div><footer>" << (footer.empty() ? "Vesper — pare-feu FRITZ!Box" : footer)
-         << "</footer><script src=\"/static/vesper.js\"></script></body></html>";
+  r.body << "</div><footer>" << (footer.empty() ? "NetPortier — pare-feu FRITZ!Box" : footer)
+         << "</footer><script src=\"/static/portier.js\"></script></body></html>";
   return r;
 }
 
@@ -130,7 +130,7 @@ std::string pendingSuffix(Applied a) {
   return " (la box n'a pas répondu : nouvel essai d'ici une minute)";
 }
 
-const char* NO_TIME = "Vesper n'a pas encore l'heure : réessaie dans une minute.";
+const char* NO_TIME = "NetPortier n'a pas encore l'heure : réessaie dans une minute.";
 
 // -- Pages enfant -------------------------------------------------------------
 
@@ -145,12 +145,12 @@ Response childHome(const Request& q) {
   b << "<div class=\"card\">";
   std::string name = "<strong>" + esc(d.name) + "</strong>";
   if (!known) {
-    b << "<p class=\"state off\">Appareil non reconnu.</p><p class=\"hint\">Vesper ne trouve pas cet appareil sur le "
+    b << "<p class=\"state off\">Appareil non reconnu.</p><p class=\"hint\">NetPortier ne trouve pas cet appareil sur le "
          "réseau. Réessaie dans une minute.</p>";
   } else if (!isManaged) {
-    b << "<p class=\"state on\">Internet libre</p><p>" << name << " n'est pas filtré par Vesper.</p>";
+    b << "<p class=\"state on\">Internet libre</p><p>" << name << " n'est pas filtré par NetPortier.</p>";
   } else if (!armed) {
-    b << "<p class=\"state on\">Filtrage pas encore activé</p><p>Vesper observe seulement, " << name << " n'est pas coupé.</p>";
+    b << "<p class=\"state on\">Filtrage pas encore activé</p><p>NetPortier observe seulement, " << name << " n'est pas coupé.</p>";
   } else if (until) {
     b << "<p class=\"state on\">Internet ouvert</p><p>Sur " << name << ", jusqu'à " << hm(until) << " — il reste "
       << remaining(until) << ".</p><p class=\"hint\">Un nouveau code s'ajoute au temps restant.</p>";
@@ -522,7 +522,7 @@ Response parentHome(const Request& q) {
     b << "<div class=\"card\"><h2>Mode observation</h2><p>Rien n'est coupé pour l'instant. À l'activation : <strong>" << children
       << " enfant(s)</strong> et <strong>" << unknown << " inconnu(s)</strong> seront coupés.</p><p class=\"hint\">1. Ranger les "
          "appareils des enfants ci-dessous (ou importer un config.json dans les réglages). 2. Déclarer le reste de confiance. "
-         "3. Activer. Ne pas activer tant qu'un autre Vesper pilote la même box : chacun déferait ce que fait l'autre.</p>"
+         "3. Activer. Ne pas activer tant qu'un autre NetPortier, ou un Vesper, pilote la même box : chacun déferait ce que fait l'autre.</p>"
          "<div class=\"row\"><form method=\"post\" action=\"/parent/tout-confiance\"><button class=\"mini sec\">Confiance aux "
       << unknown << " inconnus en ligne</button></form><form method=\"post\" action=\"/parent/activer\"><button class=\"mini "
          "danger\">Activer le filtrage</button></form></div></div>";
@@ -571,7 +571,7 @@ Response ticketPage(const Request& q, const std::string& id) {
   qrSvg(qrEncode(url), b);
   b << "</div><p class=\"hint\" style=\"text-align:center\">ou scanner ce QR code avec l'appareil à ouvrir.<br>À utiliser avant le "
     << fmtTime(t.validUntil, "%d/%m à %H:%M") << " ; usage unique.</p><div class=\"row\" style=\"justify-content:center;margin-top:10px\">"
-    << "<a class=\"btn sec\" href=\"sms:?&amp;body=" << urlEncode("Ticket Vesper " + label + " : code " + t.pin + " sur " + base + "/ ou " + url)
+    << "<a class=\"btn sec\" href=\"sms:?&amp;body=" << urlEncode("Ticket NetPortier " + label + " : code " + t.pin + " sur " + base + "/ ou " + url)
     << "\">Envoyer par SMS</a><a class=\"btn\" href=\"/parent\">Retour</a></div></div>";
   return page(b, q, "Espace parent");
 }
@@ -922,7 +922,7 @@ Response parentGet(const Request& q) {
   if (p == "/parent/config.json") {
     Response r;
     r.type = "application/json";
-    r.headers.push_back({"Content-Disposition", "attachment; filename=\"vesper-config.json\""});
+    r.headers.push_back({"Content-Disposition", "attachment; filename=\"netportier-config.json\""});
     r.body << store.exportJson();
     return r;
   }
@@ -932,7 +932,7 @@ Response parentGet(const Request& q) {
 
 bool assets(const Request& q, Response& r) {
   if (q.path == "/static/style.css") r = fixed("text/css; charset=utf-8", STYLE_CSS, STYLE_CSS_LEN);
-  else if (q.path == "/static/vesper.js") r = fixed("text/javascript; charset=utf-8", VESPER_JS, VESPER_JS_LEN);
+  else if (q.path == "/static/portier.js") r = fixed("text/javascript; charset=utf-8", PORTIER_JS, PORTIER_JS_LEN);
   else if (q.path == "/static/logo.jpg") r = fixed("image/jpeg", LOGO_JPG, LOGO_JPG_LEN);
   else if (q.path == "/static/icon-180.png") r = fixed("image/png", ICON_PNG, ICON_PNG_LEN);
   else return false;
