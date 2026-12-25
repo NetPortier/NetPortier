@@ -6,8 +6,15 @@
 //
 // Dans DOSSIER : arp.txt (« ip mac » par ligne), clock (décalage de l'horloge
 // en secondes, ou « off » : heure inconnue).
+#if defined(__APPLE__) && !defined(USE_OPENSSL)
 #include <CommonCrypto/CommonCrypto.h>
+#else
+#include <openssl/evp.h>
+#include <openssl/hmac.h>
+#include <openssl/rand.h>
+#endif
 #include <arpa/inet.h>
+#include <netinet/in.h>
 #include <signal.h>
 #include <sys/socket.h>
 #include <unistd.h>
@@ -17,6 +24,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <ctime>
 #include <fstream>
 #include <iostream>
 #include <thread>
@@ -40,6 +48,7 @@ uint32_t uptimeS() {
   static auto t0 = std::chrono::steady_clock::now();
   return std::chrono::duration_cast<std::chrono::seconds>(std::chrono::steady_clock::now() - t0).count();
 }
+#if defined(__APPLE__) && !defined(USE_OPENSSL)
 void randomBytes(uint8_t* p, size_t n) { arc4random_buf(p, n); }
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
@@ -52,6 +61,18 @@ void pbkdf2Sha256(const std::string& pw, const std::string& salt, unsigned round
   CCKeyDerivationPBKDF(kCCPBKDF2, pw.data(), pw.size(), (const uint8_t*)salt.data(), salt.size(), kCCPRFHmacAlgSHA256,
                        rounds, out, 32);
 }
+#else
+void randomBytes(uint8_t* p, size_t n) {
+  if (RAND_bytes(p, (int)n) != 1) abort();
+}
+void md5(const std::string& in, uint8_t out[16]) { EVP_Digest(in.data(), in.size(), out, nullptr, EVP_md5(), nullptr); }
+void hmacSha256(const std::string& k, const std::string& m, uint8_t out[32]) {
+  HMAC(EVP_sha256(), k.data(), (int)k.size(), (const uint8_t*)m.data(), m.size(), out, nullptr);
+}
+void pbkdf2Sha256(const std::string& pw, const std::string& salt, unsigned rounds, uint8_t out[32]) {
+  PKCS5_PBKDF2_HMAC(pw.data(), (int)pw.size(), (const uint8_t*)salt.data(), (int)salt.size(), (int)rounds, EVP_sha256(), 32, out);
+}
+#endif
 std::string dataDir() { return dir; }
 bool arpMac(uint32_t ip, uint64_t& mac) {
   std::ifstream f(dir + "/arp.txt");

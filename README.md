@@ -41,7 +41,7 @@ compilé.
 
 ```bash
 pio run -e esp32dev -t upload -t monitor   # compiler, installer, lire la console
-./test/run.sh                              # essais sur un Mac, sans carte ni box
+./test/run.sh                              # essais sur Mac ou Linux, sans carte ni box
 SAN=thread ./test/run.sh                   # accès concurrents
 python3 scripts/build_site.py              # site complet dans _site/
 ```
