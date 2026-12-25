@@ -1,84 +1,92 @@
 # NetPortier
 
-**Choisir quels appareils de la maison ont internet, et pour combien de
-temps.** NetPortier est un petit boîtier ESP32 qui pilote une FRITZ!Box : chaque
-appareil est toujours ouvert, ou coupé et ouvert à la demande. Un parent ouvre
-depuis son téléphone ou donne un ticket (un code et un QR code) ; le temps
-écoulé, internet se recoupe tout seul. Un appareil inconnu est coupé d'office.
-Le réseau local, lui, reste accessible.
+[Français](README.fr.md)
 
-**Pour l'installer, pas besoin de lire la suite** : le
-[site du projet](https://netportier.github.io/NetPortier/) guide pas à pas,
-depuis le navigateur, en français, anglais, néerlandais et allemand. La suite s'adresse aux personnes qui veulent
-modifier NetPortier.
+**Choose which devices at home have internet, and for how long.** NetPortier is
+a small ESP32 box that controls a FRITZ!Box: each device is either always open,
+or cut off and opened on request. A parent opens access from their phone or
+hands out a ticket (a code and a QR code); when the time is up, the internet is
+cut off again automatically. An unknown device is cut off by default. The local
+network stays reachable.
 
-> **État : version d'essai.** Les règles, le client de la box et les pages sont
-> essayés contre une FRITZ!Box simulée. Le Wi-Fi, HTTPS, la reconnaissance des
-> appareils et la mémoire disponible n'ont pas encore été mesurés sur une vraie
-> carte. Le droit minimal du compte FRITZ!Box reste à confirmer.
+**To install it, you don't need to read any further**: the
+[project website](https://netportier.github.io/NetPortier/) guides you step by
+step, from your browser, in English, French, Dutch and German. The rest of this
+page is for people who want to modify NetPortier.
 
-## Le modèle
+> **Status: trial version.** The rules, the FRITZ!Box client and the web pages
+> are tested against a simulated FRITZ!Box. Wi-Fi, HTTPS, device recognition and
+> available memory have not yet been measured on a real board. The minimum
+> rights needed by the FRITZ!Box account are still to be confirmed.
 
-| Groupe | Internet |
+## The model
+
+| Group (label on the board's pages) | Internet |
 |---|---|
-| Enfant | coupé, sauf ticket ou ouverture par un parent |
-| Confiance | jamais touché |
-| Inconnu (tout le reste) | coupé, sauf ticket ou ouverture par un parent |
-| Infrastructure (box, carte, IP protégées) | jamais coupé |
+| Child (« Enfant ») | cut off, unless opened by a ticket or a parent |
+| Trusted (« Confiance ») | never touched |
+| Unknown (« Inconnu »), everything else | cut off, unless opened by a ticket or a parent |
+| Infrastructure (router, board, protected IPs) | never cut off |
 
-- Un appareil est reconnu par son adresse MAC, traduite en IP au moment d'agir.
-- Couper, c'est `DisallowWANAccessByIP` (TR-064). La carte relit la box chaque
-  minute, et à l'échéance de chaque accès, et ne corrige que les écarts.
-- Une carte neuve est en **mode observation** : elle n'écrit rien sur la box
-  avant « Activer le filtrage ».
-- Un ticket sert une fois ; son temps part de l'utilisation. Cinq codes faux
-  par appareil et par quart d'heure, trente au total.
+- A device is recognised by its MAC address, which is resolved to an IP address
+  at the moment of acting.
+- Cutting off means `DisallowWANAccessByIP` (TR-064). The board reads the
+  router's state again every minute, and whenever an access expires, and
+  corrects only the differences.
+- A new board starts in **observation mode**: it writes nothing to the router
+  until you press « Activer le filtrage » (turn filtering on).
+- A ticket works once; its time starts when it is used. Five wrong codes are
+  allowed per device per quarter of an hour, thirty in total.
 
-## Compiler et essayer
+## Building and testing
 
-Cartes : `esp32dev` et `esp32s3` (4 Mo de flash), avec
-[PlatformIO](https://platformio.org). `esp32c3` est décrit mais n'a jamais été
-compilé.
+Boards: `esp32dev` and `esp32s3` (4 MB of flash), with
+[PlatformIO](https://platformio.org). `esp32c3` is described but has never been
+compiled.
 
 ```bash
-pio run -e esp32dev -t upload -t monitor   # compiler, installer, lire la console
-./test/run.sh                              # essais sur Mac ou Linux, sans carte ni box
-SAN=thread ./test/run.sh                   # accès concurrents
-python3 scripts/build_site.py              # site complet dans _site/
+pio run -e esp32dev -t upload -t monitor   # build, install, read the console
+./test/run.sh                              # tests on Mac or Linux, no board or router needed
+SAN=thread ./test/run.sh                   # concurrent access
+python3 scripts/build_site.py              # full website in _site/
 ```
 
-| Dossier | Rôle |
+| Folder | Role |
 |---|---|
-| `src/core/` | tout NetPortier, en C++ portable |
-| `src/esp/` | Wi-Fi, HTTP et HTTPS, certificat, table ARP, premier réglage |
-| `assets/` | style, script et images des pages de la carte |
-| `site/` | site public, un dossier par langue ; `scripts/build_site.py` l'assemble et vérifie que les traductions ont la même structure |
-| `test/` | fausse FRITZ!Box et essais |
+| `src/core/` | all of NetPortier's logic, in portable C++ |
+| `src/esp/` | Wi-Fi, HTTP and HTTPS, certificate, ARP table, first-time setup |
+| `assets/` | style, script and images for the board's pages |
+| `site/` | public website, one folder per language; `scripts/build_site.py` assembles it and checks that the translations share the same structure |
+| `animation/` | the Blender scene behind the home page video, and the script that renders it |
+| `test/` | fake FRITZ!Box and tests |
 
-## Limites connues
+Code comments and commit messages are in French.
 
-- Les pages de la carte sont en français seulement ; le site en cite les boutons
-  et les traduit.
-- La carte s'appelle `netportier` sur le réseau : en changer le nom dans les réglages
-  si une autre machine le porte déjà.
-- Pas de notification au parent. Certificat auto-signé, donc une alerte du
-  navigateur ; un certificat reconnu se colle dans les réglages.
-- Mots de passe du Wi-Fi et de la box en clair dans la flash ; celui du parent
-  est haché.
-- Un seul NetPortier par box : deux se déferaient mutuellement. De même avec
-  Vesper, la version Python dont ce projet est issu.
-- Débrancher la carte fige l'état de la box, y compris un accès ouvert.
-- Une adresse MAC se copie ; la 4G et la 5G échappent à la box.
+## Known limitations
 
-## Composants tiers
+- The board's pages are in French only; the website quotes their buttons and
+  translates them.
+- The board is called `netportier` on the network: change its name in the
+  settings if another machine already uses it.
+- No notification is sent to the parent. The certificate is self-signed, so the
+  browser shows a warning; a recognised certificate can be pasted into the
+  settings.
+- The Wi-Fi and router passwords are stored in clear text in flash; the parent's
+  password is hashed.
+- Only one NetPortier per router: two would undo each other's changes. The same
+  goes for Vesper, the Python version this project comes from.
+- Unplugging the board freezes the router's state, including any open access.
+- A MAC address can be copied; 4G and 5G bypass the router.
+
+## Third-party components
 
 [Arduino-ESP32](https://github.com/espressif/arduino-esp32),
 [ArduinoJson](https://arduinojson.org),
-[ESP Web Tools](https://github.com/esphome/esp-web-tools) (Apache-2.0, copié
-dans `site/vendor/`), polices Bricolage Grotesque et Atkinson Hyperlegible
-(licences dans `site/fonts/`).
+[ESP Web Tools](https://github.com/esphome/esp-web-tools) (Apache-2.0, copied
+into `site/vendor/`), Bricolage Grotesque and Atkinson Hyperlegible fonts
+(licences in `site/fonts/`).
 
 ## Licence
 
-NetPortier est distribué sous [licence GPL-3.0](LICENSE). Les composants tiers
-gardent la leur.
+NetPortier is distributed under the [GPL-3.0 licence](LICENSE). Third-party
+components keep their own.
